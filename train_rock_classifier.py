@@ -72,7 +72,7 @@ class Config:
     IMAGE_EXTENSIONS = {'.jpg', '.jpeg', '.png', '.bmp', '.tiff'}
     
     # Default training parameters
-    DEFAULT_EPOCHS = 25
+    DEFAULT_EPOCHS = 50
     DEFAULT_BATCH_SIZE = 16
     DEFAULT_LEARNING_RATE = 0.001
     DEFAULT_N_FOLDS = 5
@@ -122,7 +122,7 @@ class RockDataset(Dataset):
         self.transform = transform
         self.exclude_folders = exclude_folders or []
         
-        # Create class to index mapping
+        # Create class to index mapping (base classes only)
         self.classes = list(class_mapping.keys())
         self.class_to_idx = {cls: idx for idx, cls in enumerate(self.classes)}
         self.idx_to_class = {idx: cls for cls, idx in self.class_to_idx.items()}
@@ -131,27 +131,32 @@ class RockDataset(Dataset):
         self.samples = self._load_samples()
         
     def _load_samples(self) -> List[Tuple[Path, int]]:
-        """Load all image paths with their labels."""
+        """Load all image paths with their labels, unifying '-a' folders."""
         samples = []
         
-        for class_folder in self.classes:
-            class_path = self.root_dir / class_folder
-            if not class_path.exists():
-                print(f"Warning: Class folder {class_folder} not found")
+        # Folders to always ignore if they are in root
+        ignore_list = ['results', 'venv', '.git', '__pycache__', 'latex', 'saved_model', '_amostras', 'assets']
+        
+        # Scan all subdirectories in root_dir
+        for folder in self.root_dir.iterdir():
+            if not folder.is_dir() or folder.name in self.exclude_folders or folder.name in ignore_list:
                 continue
             
-            class_idx = self.class_to_idx[class_folder]
+            # Determine the base class name (unify 'class' and 'class-a')
+            folder_name = folder.name
+            base_class = folder_name[:-2] if folder_name.endswith("-a") else folder_name
             
-            for item in class_path.iterdir():
-                # Skip excluded folders
-                if item.is_dir():
-                    if any(excl in item.name for excl in self.exclude_folders):
-                        continue
-                    continue
+            # Check if this base class is in our mapping
+            if base_class in self.class_to_idx:
+                class_idx = self.class_to_idx[base_class]
                 
-                # Check if it's a valid image file
-                if item.suffix.lower() in Config.IMAGE_EXTENSIONS:
-                    samples.append((item, class_idx))
+                # Load images from this folder
+                for item in folder.iterdir():
+                    if item.is_file() and item.suffix.lower() in Config.IMAGE_EXTENSIONS:
+                        samples.append((item, class_idx))
+            else:
+                # Log folders that are not in mapping and not in ignore list
+                print(f"Note: Folder '{folder_name}' ignored (not in class mapping)")
         
         return samples
     
