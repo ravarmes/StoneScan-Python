@@ -19,7 +19,7 @@
 \maketitle
 
 \begin{abstract}
-Este trabalho propõe um sistema de Visão Computacional para classificação automatizada de rochas ornamentais a partir de imagens digitais. Utilizando \textit{transfer learning} com a arquitetura ResNet18 e validação cruzada estratificada com 5 \textit{folds}, o modelo foi treinado para identificar cinco classes de materiais pétreos. A metodologia empregou aumento de dados e busca em grade para otimização de hiperparâmetros, alcançando acurácia média de 98,62\% (±0,83\%) e coeficiente Kappa de 0,9826. Os resultados indicam a viabilidade da aplicação de Redes Neurais Convolucionais para discriminação de padrões visuais em geociências, contribuindo para a transformação digital do setor de rochas ornamentais.
+Este trabalho propõe um sistema de Visão Computacional para classificação automatizada de rochas ornamentais a partir de imagens digitais. Utilizando \textit{transfer learning} com a arquitetura ResNet18 e validação cruzada estratificada com 5 \textit{folds}, o modelo foi treinado para identificar cinco classes de materiais pétreos. A metodologia empregou aumento de dados e busca em grade para otimização de hiperparâmetros, alcançando acurácia média de 94,25\% (±1,45\%) e coeficiente Kappa de 0,9308. Os resultados indicam a viabilidade da aplicação de Redes Neurais Convolucionais para discriminação de padrões visuais em geociências, contribuindo para a transformação digital do setor de rochas ornamentais.
 \end{abstract}
 
 \section{Introdução}
@@ -102,7 +102,7 @@ Tamanho da imagem & $224 \times 224$ pixels \\
 
 \section{Resultados}
 
-A validação cruzada estratificada obteve acurácia média de 98,62\% (±0,83\%). A baixa variância entre os \textit{folds} indica que o modelo apresenta desempenho consistente independentemente da partição utilizada para validação. A Tabela~\ref{tab:fold_results} apresenta os resultados por \textit{fold}.
+A validação cruzada estratificada obteve acurácia média de 94,25\% (±1,45\%). A baixa variância entre os \textit{folds} indica que o modelo apresenta desempenho consistente independentemente da partição utilizada para validação. A Tabela~\ref{tab:fold_results} apresenta os resultados por \textit{fold}.
 
 \begin{table}[H]
 \centering
@@ -112,18 +112,18 @@ A validação cruzada estratificada obteve acurácia média de 98,62\% (±0,83\%
 \toprule
 \textbf{Fold} & \textbf{Acurácia} \\
 \midrule
-1 & 98,11\% \\
-2 & 98,74\% \\
-3 & 98,74\% \\
-4 & 100,00\% \\
-5 & 97,48\% \\
+1 & 95,98\% \\
+2 & 94,44\% \\
+3 & 93,43\% \\
+4 & 95,45\% \\
+5 & 91,92\% \\
 \midrule
-\textbf{Média $\pm$ DP} & \textbf{98,62\% $\pm$ 0,83\%} \\
+\textbf{Média $\pm$ DP} & \textbf{94,25\% $\pm$ 1,45\%} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-A Tabela~\ref{tab:classification_metrics} apresenta precisão, revocação e F1-\textit{score} por classe. Destaca-se que o Granito Branco Itaúnas obteve 100\% de revocação (todas as amostras corretamente identificadas), enquanto o Quartzito Verde Gaya apresentou as métricas mais equilibradas.
+A Tabela~\ref{tab:classification_metrics} apresenta precisão, revocação e F1-\textit{score} por classe. Destaca-se que o Granito Branco Itaúnas obteve as métricas mais elevadas, enquanto o Quartzito Perla apresentou o menor F1-\textit{score}, possivelmente devido à sua variabilidade textural.
 
 \begin{table}[H]
 \centering
@@ -133,18 +133,18 @@ A Tabela~\ref{tab:classification_metrics} apresenta precisão, revocação e F1-
 \toprule
 \textbf{Classe} & \textbf{Precisão} & \textbf{Revocação} & \textbf{F1} & \textbf{Suporte} \\
 \midrule
-Granito Branco Itaúnas & 0,98 & 1,00 & 0,99 & 160 \\
-Mármore Matarazzo & 0,99 & 0,97 & 0,98 & 156 \\
-Quartzito Perla & 0,97 & 0,99 & 0,98 & 138 \\
-Quartzito Wakanda & 0,99 & 0,98 & 0,99 & 134 \\
-Quartzito Verde Gaya & 1,00 & 1,00 & 1,00 & 207 \\
+Granito Branco Itaúnas & 0,96 & 0,98 & 0,97 & 185 \\
+Mármore Matarazzo & 0,98 & 0,90 & 0,94 & 175 \\
+Quartzito Perla & 0,86 & 0,94 & 0,90 & 158 \\
+Quartzito Wakanda & 0,95 & 0,93 & 0,94 & 174 \\
+Quartzito Verde Gaya & 0,97 & 0,96 & 0,96 & 299 \\
 \midrule
-\textbf{Média Ponderada} & 0,99 & 0,99 & 0,99 & 795 \\
+\textbf{Média Ponderada} & 0,95 & 0,95 & 0,95 & 991 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-O coeficiente Kappa de Cohen foi de 0,9826, indicando concordância quase perfeita entre as predições do modelo e as classes verdadeiras. Este valor supera o limiar de 0,81 tipicamente considerado como concordância forte na literatura.
+O coeficiente Kappa de Cohen foi de 0,9308, indicando concordância quase perfeita entre as predições do modelo e as classes verdadeiras. Este valor supera o limiar de 0,81 tipicamente considerado como concordância forte na literatura.
 
 \subsection{Análise de Convergência}
 
@@ -189,7 +189,7 @@ Como trabalho futuro, planeja-se a expansão do modelo para contemplar as aproxi
 
 \section{Considerações Finais}
 
-A contribuição deste trabalho reside na validação de que arquiteturas de \textit{Deep Learning}, ajustadas via \textit{transfer learning}, podem discriminar padrões visuais complexos em materiais geológicos. Os resultados obtidos (acurácia de 98,62\% e Kappa de 0,9826) indicam a viabilidade técnica da abordagem para aplicações no setor de rochas ornamentais.
+A contribuição deste trabalho reside na validação de que arquiteturas de \textit{Deep Learning}, ajustadas via \textit{transfer learning}, podem discriminar padrões visuais complexos em materiais geológicos. Os resultados obtidos (acurácia média de 94,25\% e Kappa de 0,9308) indicam a viabilidade técnica da abordagem para aplicações no setor de rochas ornamentais.
 
 Trabalhos futuros incluem expansão do número de classes, coleta de dados em condições variadas, desenvolvimento do aplicativo móvel e implementação de ciclo MLOps.
 

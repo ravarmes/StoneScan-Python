@@ -14,7 +14,7 @@ plt.rcParams['font.family'] = 'DejaVu Sans'
 plt.rcParams['font.size'] = 14  # Aumentado
 
 # Caminhos
-RESULTS_PATH = Path(__file__).parent / "results"
+RESULTS_PATH = Path(__file__).parent / "dataset" / "results"
 LATEX_PATH = Path(__file__).parent / "latex"
 
 # Nomes das classes em português (abreviados para caber melhor)
@@ -28,13 +28,13 @@ CLASS_NAMES = [
 
 def plot_confusion_matrix_pt():
     """Gera matriz de confusão em português com fontes maiores."""
-    # Dados extraídos dos resultados originais
+    # Dados extraídos do novo treinamento (Modelo Final)
     cm = np.array([
-        [160,   0,   0,   0,   0],
-        [  0, 151,   4,   1,   0],
-        [  1,   0, 136,   0,   1],
-        [  2,   1,   0, 131,   0],
-        [  0,   1,   0,   0, 206]
+        [183,   1,   0,   1,   0],
+        [  1, 170,   4,   0,   0],
+        [  0,   2, 151,   0,   5],
+        [  1,   0,   8, 164,   1],
+        [  2,   4,   4,   3, 286]
     ])
     
     plt.figure(figsize=(10, 8))

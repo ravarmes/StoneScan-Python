@@ -8,9 +8,10 @@ Scientific training pipeline for ornamental rock classification using:
 - Stratified K-Fold Cross-Validation
 - Extensive Data Augmentation
 - Grid Search Hyperparameter Optimization
+- Balanced Training (WeightedRandomSampler)
 
 Author: Generated for scientific publication
-Date: 2026-01-15
+Date: 2026-03-27
 """
 
 import os
@@ -99,7 +100,7 @@ class Config:
 # ============================================================================
 
 class RockDataset(Dataset):
-    """Custom Dataset for rock images."""
+    """Custom Dataset for rock images with domain awareness."""
     
     def __init__(
         self,
@@ -108,167 +109,107 @@ class RockDataset(Dataset):
         transform: Optional[transforms.Compose] = None,
         exclude_folders: List[str] = None
     ):
-        """
-        Initialize the dataset.
-        
-        Args:
-            root_dir: Root directory containing class folders
-            class_mapping: Dict mapping folder names to class names
-            transform: Torchvision transforms to apply
-            exclude_folders: Folder names to exclude (e.g., backup folders)
-        """
         self.root_dir = Path(root_dir)
         self.class_mapping = class_mapping
         self.transform = transform
         self.exclude_folders = exclude_folders or []
         
-        # Create class to index mapping (base classes only)
         self.classes = list(class_mapping.keys())
         self.class_to_idx = {cls: idx for idx, cls in enumerate(self.classes)}
         self.idx_to_class = {idx: cls for cls, idx in self.class_to_idx.items()}
         
-        # Load all image paths and labels
-        self.samples = self._load_samples()
+        self.samples = []
+        self._load_samples()
         
-    def _load_samples(self) -> List[Tuple[Path, int]]:
-        """Load all image paths with their labels, unifying '-a' folders."""
-        samples = []
-        
-        # Folders to always ignore if they are in root
+    def _load_samples(self):
         ignore_list = ['results', 'venv', '.git', '__pycache__', 'latex', 'saved_model', '_amostras', 'assets']
-        
-        # Scan all subdirectories in root_dir
         for folder in self.root_dir.iterdir():
             if not folder.is_dir() or folder.name in self.exclude_folders or folder.name in ignore_list:
                 continue
             
-            # Determine the base class name (unify 'class' and 'class-a')
             folder_name = folder.name
-            base_class = folder_name[:-2] if folder_name.endswith("-a") else folder_name
+            is_applied = folder_name.endswith("-a")
+            base_class = folder_name[:-2] if is_applied else folder_name
             
-            # Check if this base class is in our mapping
             if base_class in self.class_to_idx:
                 class_idx = self.class_to_idx[base_class]
-                
-                # Load images from this folder
                 for item in folder.iterdir():
                     if item.is_file() and item.suffix.lower() in Config.IMAGE_EXTENSIONS:
-                        samples.append((item, class_idx))
-            else:
-                # Log folders that are not in mapping and not in ignore list
-                print(f"Note: Folder '{folder_name}' ignored (not in class mapping)")
-        
-        return samples
+                        self.samples.append({
+                            'path': item,
+                            'label': class_idx,
+                            'is_applied': is_applied
+                        })
     
     def __len__(self) -> int:
         return len(self.samples)
     
     def __getitem__(self, idx: int) -> Tuple[torch.Tensor, int]:
-        img_path, label = self.samples[idx]
-        
-        # Load image
-        image = Image.open(img_path).convert('RGB')
-        
-        # Apply transforms
+        sample = self.samples[idx]
+        image = Image.open(sample['path']).convert('RGB')
         if self.transform:
             image = self.transform(image)
-        
-        return image, label
+        return image, sample['label']
     
     def get_labels(self) -> np.ndarray:
-        """Return all labels for stratification."""
-        return np.array([label for _, label in self.samples])
+        return np.array([s['label'] for s in self.samples])
     
-    def get_class_distribution(self) -> Dict[str, int]:
-        """Return the distribution of samples per class."""
+    def get_sample_weights(self) -> torch.Tensor:
         labels = self.get_labels()
-        distribution = {}
-        for class_name, class_idx in self.class_to_idx.items():
-            distribution[class_name] = int(np.sum(labels == class_idx))
-        return distribution
+        is_applied = np.array([s['is_applied'] for s in self.samples])
+        counts = {}
+        for l, a in zip(labels, is_applied):
+            counts[(l, a)] = counts.get((l, a), 0) + 1
+        weights = [1.0 / counts[(l, a)] for l, a in zip(labels, is_applied)]
+        return torch.DoubleTensor(weights)
+
+    def get_class_distribution(self) -> Dict[str, Dict[str, int]]:
+        dist = {cls: {'lab': 0, 'applied': 0} for cls in self.classes}
+        for s in self.samples:
+            cls_name = self.idx_to_class[s['label']]
+            domain = 'applied' if s['is_applied'] else 'lab'
+            dist[cls_name][domain] += 1
+        return dist
 
 
 # ============================================================================
-# DATA TRANSFORMS
+# TRANSFORMS
 # ============================================================================
 
 def get_train_transforms(image_size: int = 224) -> transforms.Compose:
-    """
-    Get training transforms with extensive data augmentation.
-    
-    These transforms help prevent overfitting by artificially
-    expanding the training dataset with variations.
-    """
     return transforms.Compose([
         transforms.RandomResizedCrop(image_size, scale=(0.7, 1.0)),
         transforms.RandomHorizontalFlip(p=0.5),
         transforms.RandomVerticalFlip(p=0.5),
         transforms.RandomRotation(degrees=30),
-        transforms.ColorJitter(
-            brightness=0.3,
-            contrast=0.3,
-            saturation=0.3,
-            hue=0.1
-        ),
-        transforms.RandomAffine(
-            degrees=0,
-            translate=(0.1, 0.1),
-            scale=(0.9, 1.1)
-        ),
+        transforms.ColorJitter(brightness=0.3, contrast=0.3, saturation=0.3, hue=0.1),
+        transforms.RandomAffine(degrees=0, translate=(0.1, 0.1), scale=(0.9, 1.1)),
         transforms.GaussianBlur(kernel_size=3, sigma=(0.1, 2.0)),
         transforms.ToTensor(),
-        transforms.Normalize(
-            mean=[0.485, 0.456, 0.406],
-            std=[0.229, 0.224, 0.225]
-        )
+        transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
     ])
 
-
 def get_val_transforms(image_size: int = 224) -> transforms.Compose:
-    """
-    Get validation/test transforms (no augmentation).
-    
-    Only applies necessary preprocessing for inference.
-    """
     return transforms.Compose([
         transforms.Resize(256),
         transforms.CenterCrop(image_size),
         transforms.ToTensor(),
-        transforms.Normalize(
-            mean=[0.485, 0.456, 0.406],
-            std=[0.229, 0.224, 0.225]
-        )
+        transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
     ])
 
 
 # ============================================================================
-# MODEL DEFINITION
+# MODEL & TRAINING UTILS
 # ============================================================================
 
 class RockClassifier(nn.Module):
-    """
-    Rock classification model using transfer learning with ResNet18.
-    
-    Architecture:
-    - ResNet18 backbone (pretrained on ImageNet, frozen)
-    - Custom classification head with dropout regularization
-    """
-    
     def __init__(self, num_classes: int, freeze_backbone: bool = True):
         super(RockClassifier, self).__init__()
-        
-        # Load pretrained ResNet18
         self.backbone = models.resnet18(weights=models.ResNet18_Weights.IMAGENET1K_V1)
-        
-        # Freeze backbone layers
         if freeze_backbone:
             for param in self.backbone.parameters():
                 param.requires_grad = False
-        
-        # Get the number of features from backbone
         num_features = self.backbone.fc.in_features
-        
-        # Replace the final fully connected layer with custom classifier
         self.backbone.fc = nn.Sequential(
             nn.Dropout(p=0.5),
             nn.Linear(num_features, 256),
@@ -276,893 +217,232 @@ class RockClassifier(nn.Module):
             nn.Dropout(p=0.3),
             nn.Linear(256, num_classes)
         )
-    
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         return self.backbone(x)
-    
-    def unfreeze_backbone(self):
-        """Unfreeze all backbone layers for fine-tuning."""
-        for param in self.backbone.parameters():
-            param.requires_grad = True
-
-
-# ============================================================================
-# TRAINING UTILITIES
-# ============================================================================
 
 class EarlyStopping:
-    """Early stopping to prevent overfitting."""
-    
     def __init__(self, patience: int = 7, min_delta: float = 0.001):
-        self.patience = patience
-        self.min_delta = min_delta
-        self.counter = 0
-        self.best_score = None
-        self.early_stop = False
-        self.best_model_state = None
-    
-    def __call__(self, val_score: float, model: nn.Module):
+        self.patience, self.min_delta = patience, min_delta
+        self.counter, self.best_score, self.early_stop, self.best_model_state = 0, None, False, None
+    def __call__(self, val_score, model):
         if self.best_score is None:
             self.best_score = val_score
             self.best_model_state = model.state_dict().copy()
         elif val_score < self.best_score + self.min_delta:
             self.counter += 1
-            if self.counter >= self.patience:
-                self.early_stop = True
+            if self.counter >= self.patience: self.early_stop = True
         else:
             self.best_score = val_score
             self.best_model_state = model.state_dict().copy()
             self.counter = 0
-    
+            
     def load_best_model(self, model: nn.Module):
-        """Load the best model state."""
         if self.best_model_state is not None:
             model.load_state_dict(self.best_model_state)
 
-
 def get_class_weights(labels: np.ndarray, num_classes: int) -> torch.Tensor:
-    """
-    Compute class weights for imbalanced dataset handling.
-    
-    Uses inverse frequency weighting.
-    """
-    class_counts = np.bincount(labels, minlength=num_classes)
-    total = len(labels)
-    weights = total / (num_classes * class_counts + 1e-6)
-    return torch.FloatTensor(weights)
+    counts = np.bincount(labels, minlength=num_classes)
+    return torch.FloatTensor(len(labels) / (num_classes * counts + 1e-6))
 
+def get_optimizer(model, name, lr):
+    if name == 'Adam': return optim.Adam(model.parameters(), lr=lr)
+    if name == 'AdamW': return optim.AdamW(model.parameters(), lr=lr, weight_decay=0.01)
+    return optim.SGD(model.parameters(), lr=lr, momentum=0.9)
 
-def get_optimizer(
-    model: nn.Module,
-    optimizer_name: str,
-    learning_rate: float
-) -> optim.Optimizer:
-    """Get optimizer by name."""
-    if optimizer_name == 'Adam':
-        return optim.Adam(model.parameters(), lr=learning_rate)
-    elif optimizer_name == 'AdamW':
-        return optim.AdamW(model.parameters(), lr=learning_rate, weight_decay=0.01)
-    elif optimizer_name == 'SGD':
-        return optim.SGD(model.parameters(), lr=learning_rate, momentum=0.9)
-    else:
-        raise ValueError(f"Unknown optimizer: {optimizer_name}")
-
-
-# ============================================================================
-# TRAINING LOOP
-# ============================================================================
-
-def train_epoch(
-    model: nn.Module,
-    dataloader: DataLoader,
-    criterion: nn.Module,
-    optimizer: optim.Optimizer,
-    device: torch.device
-) -> Tuple[float, float]:
-    """
-    Train for one epoch.
-    
-    Returns:
-        Tuple of (loss, accuracy)
-    """
+def train_epoch(model, loader, criterion, optimizer, device):
     model.train()
-    running_loss = 0.0
-    correct = 0
-    total = 0
-    
-    for inputs, labels in dataloader:
+    loss_sum, correct, total = 0, 0, 0
+    for inputs, labels in loader:
         inputs, labels = inputs.to(device), labels.to(device)
-        
         optimizer.zero_grad()
         outputs = model(inputs)
         loss = criterion(outputs, labels)
         loss.backward()
         optimizer.step()
-        
-        running_loss += loss.item() * inputs.size(0)
-        _, predicted = outputs.max(1)
+        loss_sum += loss.item() * inputs.size(0)
+        _, pred = outputs.max(1)
         total += labels.size(0)
-        correct += predicted.eq(labels).sum().item()
-    
-    epoch_loss = running_loss / total
-    epoch_acc = correct / total
-    
-    return epoch_loss, epoch_acc
+        correct += pred.eq(labels).sum().item()
+    return loss_sum / total, correct / total
 
-
-def validate(
-    model: nn.Module,
-    dataloader: DataLoader,
-    criterion: nn.Module,
-    device: torch.device
-) -> Tuple[float, float, np.ndarray, np.ndarray]:
-    """
-    Validate the model.
-    
-    Returns:
-        Tuple of (loss, accuracy, predictions, true_labels)
-    """
+def validate(model, loader, criterion, device):
     model.eval()
-    running_loss = 0.0
-    all_preds = []
-    all_labels = []
-    
+    loss_sum, all_preds, all_labels = 0, [], []
     with torch.no_grad():
-        for inputs, labels in dataloader:
+        for inputs, labels in loader:
             inputs, labels = inputs.to(device), labels.to(device)
-            
             outputs = model(inputs)
-            loss = criterion(outputs, labels)
-            
-            running_loss += loss.item() * inputs.size(0)
-            _, predicted = outputs.max(1)
-            
-            all_preds.extend(predicted.cpu().numpy())
+            loss_sum += criterion(outputs, labels).item() * inputs.size(0)
+            _, pred = outputs.max(1)
+            all_preds.extend(pred.cpu().numpy())
             all_labels.extend(labels.cpu().numpy())
-    
-    total = len(all_labels)
-    epoch_loss = running_loss / total
-    epoch_acc = accuracy_score(all_labels, all_preds)
-    
-    return epoch_loss, epoch_acc, np.array(all_preds), np.array(all_labels)
-
-
-def train_fold(
-    train_loader: DataLoader,
-    val_loader: DataLoader,
-    num_classes: int,
-    class_weights: torch.Tensor,
-    learning_rate: float,
-    optimizer_name: str,
-    epochs: int,
-    device: torch.device,
-    patience: int = 7
-) -> Dict:
-    """
-    Train a single fold.
-    
-    Returns:
-        Dictionary with training history and best metrics
-    """
-    # Initialize model
-    model = RockClassifier(num_classes=num_classes).to(device)
-    
-    # Loss function with class weights
-    criterion = nn.CrossEntropyLoss(weight=class_weights.to(device))
-    
-    # Optimizer
-    optimizer = get_optimizer(model, optimizer_name, learning_rate)
-    
-    # Learning rate scheduler
-    scheduler = optim.lr_scheduler.ReduceLROnPlateau(
-        optimizer, mode='max', factor=0.1, patience=3
-    )
-    
-    # Early stopping
-    early_stopping = EarlyStopping(patience=patience)
-    
-    # Training history
-    history = {
-        'train_loss': [],
-        'train_acc': [],
-        'val_loss': [],
-        'val_acc': []
-    }
-    
-    best_val_acc = 0.0
-    best_preds = None
-    best_labels = None
-    
-    for epoch in range(epochs):
-        # Train
-        train_loss, train_acc = train_epoch(
-            model, train_loader, criterion, optimizer, device
-        )
-        
-        # Validate
-        val_loss, val_acc, val_preds, val_labels = validate(
-            model, val_loader, criterion, device
-        )
-        
-        # Update scheduler
-        scheduler.step(val_acc)
-        
-        # Record history
-        history['train_loss'].append(train_loss)
-        history['train_acc'].append(train_acc)
-        history['val_loss'].append(val_loss)
-        history['val_acc'].append(val_acc)
-        
-        # Track best model
-        if val_acc > best_val_acc:
-            best_val_acc = val_acc
-            best_preds = val_preds
-            best_labels = val_labels
-        
-        # Early stopping check
-        early_stopping(val_acc, model)
-        if early_stopping.early_stop:
-            break
-    
-    # Load best model
-    early_stopping.load_best_model(model)
-    
-    return {
-        'history': history,
-        'best_val_acc': best_val_acc,
-        'best_preds': best_preds,
-        'best_labels': best_labels,
-        'model_state': model.state_dict(),
-        'epochs_trained': len(history['train_loss'])
-    }
+    return loss_sum / len(all_labels), accuracy_score(all_labels, all_preds), np.array(all_preds), np.array(all_labels)
 
 
 # ============================================================================
 # CROSS-VALIDATION
 # ============================================================================
 
-def run_cross_validation(
-    dataset: RockDataset,
-    n_folds: int,
-    learning_rate: float,
-    batch_size: int,
-    optimizer_name: str,
-    epochs: int,
-    device: torch.device,
-    patience: int = 7,
-    verbose: bool = True
-) -> Dict:
-    """
-    Run stratified K-Fold cross-validation.
+def train_fold(train_loader, val_loader, num_classes, class_weights, lr, opt_name, epochs, device, patience):
+    model = RockClassifier(num_classes).to(device)
+    criterion = nn.CrossEntropyLoss(weight=class_weights.to(device))
+    optimizer = get_optimizer(model, opt_name, lr)
+    scheduler = optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode='max', factor=0.1, patience=3)
+    early_stopping = EarlyStopping(patience=patience)
+    history = {'train_loss': [], 'train_acc': [], 'val_loss': [], 'val_acc': []}
+    best_acc, best_preds, best_labels = 0, None, None
     
-    Returns:
-        Dictionary with aggregated results from all folds
-    """
+    for epoch in range(epochs):
+        t_loss, t_acc = train_epoch(model, train_loader, criterion, optimizer, device)
+        v_loss, v_acc, v_preds, v_labels = validate(model, val_loader, criterion, device)
+        scheduler.step(v_acc)
+        for k, v in zip(history.keys(), [t_loss, t_acc, v_loss, v_acc]): history[k].append(v)
+        if v_acc > best_acc: best_acc, best_preds, best_labels = v_acc, v_preds, v_labels
+        early_stopping(v_acc, model)
+        if early_stopping.early_stop: break
+    early_stopping.load_best_model(model)
+    return {'history': history, 'best_val_acc': best_acc, 'best_preds': best_preds, 'best_labels': best_labels, 'model_state': model.state_dict(), 'epochs_trained': len(history['train_loss'])}
+
+def run_cross_validation(dataset, n_folds, lr, bs, opt_name, epochs, device, patience=7, verbose=True):
     labels = dataset.get_labels()
-    num_classes = len(dataset.classes)
-    class_weights = get_class_weights(labels, num_classes)
-    
     skf = StratifiedKFold(n_splits=n_folds, shuffle=True, random_state=Config.RANDOM_SEED)
-    
-    fold_results = []
-    all_val_preds = []
-    all_val_labels = []
+    fold_results, all_preds, all_labels, all_applied = [], [], [], []
     
     for fold, (train_idx, val_idx) in enumerate(skf.split(np.zeros(len(labels)), labels)):
-        if verbose:
-            print(f"\n{'='*50}")
-            print(f"Fold {fold + 1}/{n_folds}")
-            print(f"{'='*50}")
+        if verbose: print(f"\nFold {fold+1}/{n_folds}")
         
-        # Create data subsets
-        train_subset = Subset(dataset, train_idx)
-        val_subset = Subset(dataset, val_idx)
+        train_ds = RockDataset(dataset.root_dir, dataset.class_mapping, get_train_transforms(), dataset.exclude_folders)
+        val_ds = RockDataset(dataset.root_dir, dataset.class_mapping, get_val_transforms(), dataset.exclude_folders)
         
-        # Apply different transforms
-        # Create separate datasets with appropriate transforms
-        train_dataset_fold = RockDataset(
-            dataset.root_dir,
-            dataset.class_mapping,
-            transform=get_train_transforms(),
-            exclude_folders=dataset.exclude_folders
-        )
-        val_dataset_fold = RockDataset(
-            dataset.root_dir,
-            dataset.class_mapping,
-            transform=get_val_transforms(),
-            exclude_folders=dataset.exclude_folders
-        )
+        train_sub, val_sub = Subset(train_ds, train_idx), Subset(val_ds, val_idx)
         
-        train_subset = Subset(train_dataset_fold, train_idx)
-        val_subset = Subset(val_dataset_fold, val_idx)
+        # Balanced Sampling
+        sub_samples = [train_ds.samples[i] for i in train_idx]
+        sub_weights = torch.DoubleTensor([1.0 / len([s for s in sub_samples if s['label'] == x['label'] and s['is_applied'] == x['is_applied']]) for x in sub_samples])
+        sampler = torch.utils.data.WeightedRandomSampler(sub_weights, len(sub_weights))
         
-        # Create data loaders
         train_loader = DataLoader(
-            train_subset,
-            batch_size=batch_size,
-            shuffle=True,
-            num_workers=0,
+            train_sub, 
+            batch_size=bs, 
+            sampler=sampler, 
+            num_workers=8, 
             pin_memory=True if device.type == 'cuda' else False
         )
         val_loader = DataLoader(
-            val_subset,
-            batch_size=batch_size,
-            shuffle=False,
-            num_workers=0,
+            val_sub, 
+            batch_size=bs, 
+            shuffle=False, 
+            num_workers=8, 
             pin_memory=True if device.type == 'cuda' else False
         )
         
-        # Train fold
-        result = train_fold(
-            train_loader=train_loader,
-            val_loader=val_loader,
-            num_classes=num_classes,
-            class_weights=class_weights,
-            learning_rate=learning_rate,
-            optimizer_name=optimizer_name,
-            epochs=epochs,
-            device=device,
-            patience=patience
-        )
+        res = train_fold(train_loader, val_loader, len(dataset.classes), get_class_weights(labels, len(dataset.classes)), lr, opt_name, epochs, device, patience)
+        fold_results.append(res)
+        all_preds.extend(res['best_preds'])
+        all_labels.extend(res['best_labels'])
+        all_applied.extend([dataset.samples[i]['is_applied'] for i in val_idx])
         
-        fold_results.append(result)
-        all_val_preds.extend(result['best_preds'])
-        all_val_labels.extend(result['best_labels'])
+        if verbose: print(f"Best Val Acc: {res['best_val_acc']:.4f}")
         
-        if verbose:
-            print(f"Fold {fold + 1} - Best Val Accuracy: {result['best_val_acc']:.4f}")
-            print(f"Epochs trained: {result['epochs_trained']}")
-    
-    # Aggregate results
-    val_accuracies = [r['best_val_acc'] for r in fold_results]
-    
-    return {
-        'fold_results': fold_results,
-        'mean_accuracy': np.mean(val_accuracies),
-        'std_accuracy': np.std(val_accuracies),
-        'all_preds': np.array(all_val_preds),
-        'all_labels': np.array(all_val_labels)
-    }
+    return {'fold_results': fold_results, 'mean_accuracy': np.mean([r['best_val_acc'] for r in fold_results]), 'std_accuracy': np.std([r['best_val_acc'] for r in fold_results]), 'all_preds': np.array(all_preds), 'all_labels': np.array(all_labels), 'all_is_applied': np.array(all_applied)}
 
 
 # ============================================================================
-# GRID SEARCH
+# RESULTS & MAIN
 # ============================================================================
 
-def grid_search(
-    dataset: RockDataset,
-    param_grid: Dict,
-    n_folds: int,
-    epochs: int,
-    device: torch.device,
-    patience: int = 7
-) -> Tuple[Dict, pd.DataFrame]:
-    """
-    Perform grid search over hyperparameters.
-    
-    Returns:
-        Tuple of (best_params, results_dataframe)
-    """
-    from itertools import product
-    
-    # Generate all parameter combinations
-    param_names = list(param_grid.keys())
-    param_values = list(param_grid.values())
-    combinations = list(product(*param_values))
-    
-    print(f"\nGrid Search: {len(combinations)} combinations to evaluate")
-    print(f"Total training runs: {len(combinations) * n_folds}")
-    print("-" * 60)
-    
-    results = []
-    best_accuracy = 0
-    best_params = None
-    best_cv_result = None
-    
-    for i, combo in enumerate(combinations):
-        params = dict(zip(param_names, combo))
-        print(f"\n[{i+1}/{len(combinations)}] Testing: {params}")
-        
-        cv_result = run_cross_validation(
-            dataset=dataset,
-            n_folds=n_folds,
-            learning_rate=params['learning_rate'],
-            batch_size=params['batch_size'],
-            optimizer_name=params['optimizer'],
-            epochs=epochs,
-            device=device,
-            patience=patience,
-            verbose=False
-        )
-        
-        mean_acc = cv_result['mean_accuracy']
-        std_acc = cv_result['std_accuracy']
-        
-        print(f"Result: {mean_acc:.4f} ± {std_acc:.4f}")
-        
-        results.append({
-            'learning_rate': params['learning_rate'],
-            'batch_size': params['batch_size'],
-            'optimizer': params['optimizer'],
-            'mean_accuracy': mean_acc,
-            'std_accuracy': std_acc
-        })
-        
-        if mean_acc > best_accuracy:
-            best_accuracy = mean_acc
-            best_params = params
-            best_cv_result = cv_result
-    
-    results_df = pd.DataFrame(results)
-    results_df = results_df.sort_values('mean_accuracy', ascending=False)
-    
-    print("\n" + "=" * 60)
-    print("GRID SEARCH COMPLETE")
-    print("=" * 60)
-    print(f"Best Parameters: {best_params}")
-    print(f"Best Mean Accuracy: {best_accuracy:.4f}")
-    
-    return best_params, results_df, best_cv_result
-
-
-# ============================================================================
-# VISUALIZATION
-# ============================================================================
-
-def plot_confusion_matrix(
-    y_true: np.ndarray,
-    y_pred: np.ndarray,
-    class_names: List[str],
-    save_path: Path
-):
-    """Plot and save confusion matrix."""
-    cm = confusion_matrix(y_true, y_pred)
-    
+def plot_confusion_matrix(y_true, y_pred, class_names, save_path):
     plt.figure(figsize=(10, 8))
-    sns.heatmap(
-        cm,
-        annot=True,
-        fmt='d',
-        cmap='Blues',
-        xticklabels=class_names,
-        yticklabels=class_names
-    )
-    plt.xlabel('Predicted', fontsize=12)
-    plt.ylabel('True', fontsize=12)
-    plt.title('Confusion Matrix', fontsize=14)
-    plt.tight_layout()
-    plt.savefig(save_path, dpi=300, bbox_inches='tight')
-    plt.close()
-    print(f"Confusion matrix saved to: {save_path}")
+    sns.heatmap(confusion_matrix(y_true, y_pred), annot=True, fmt='d', cmap='Blues', xticklabels=class_names, yticklabels=class_names)
+    plt.xlabel('Predicted'); plt.ylabel('True'); plt.title('Confusion Matrix')
+    plt.tight_layout(); plt.savefig(save_path, dpi=300); plt.close()
 
-
-def plot_learning_curves(
-    fold_results: List[Dict],
-    save_path: Path
-):
-    """Plot learning curves from all folds."""
+def plot_learning_curves(fold_results, save_path):
     fig, axes = plt.subplots(1, 2, figsize=(14, 5))
-    
-    # Plot loss curves
-    for i, result in enumerate(fold_results):
-        history = result['history']
-        epochs = range(1, len(history['train_loss']) + 1)
-        axes[0].plot(epochs, history['train_loss'], '--', alpha=0.5, label=f'Fold {i+1} Train')
-        axes[0].plot(epochs, history['val_loss'], '-', alpha=0.7, label=f'Fold {i+1} Val')
-    
-    axes[0].set_xlabel('Epoch', fontsize=12)
-    axes[0].set_ylabel('Loss', fontsize=12)
-    axes[0].set_title('Training and Validation Loss', fontsize=14)
-    axes[0].legend(loc='upper right', fontsize=8)
-    axes[0].grid(True, alpha=0.3)
-    
-    # Plot accuracy curves
-    for i, result in enumerate(fold_results):
-        history = result['history']
-        epochs = range(1, len(history['train_acc']) + 1)
-        axes[1].plot(epochs, history['train_acc'], '--', alpha=0.5, label=f'Fold {i+1} Train')
-        axes[1].plot(epochs, history['val_acc'], '-', alpha=0.7, label=f'Fold {i+1} Val')
-    
-    axes[1].set_xlabel('Epoch', fontsize=12)
-    axes[1].set_ylabel('Accuracy', fontsize=12)
-    axes[1].set_title('Training and Validation Accuracy', fontsize=14)
-    axes[1].legend(loc='lower right', fontsize=8)
-    axes[1].grid(True, alpha=0.3)
-    
-    plt.tight_layout()
-    plt.savefig(save_path, dpi=300, bbox_inches='tight')
-    plt.close()
-    print(f"Learning curves saved to: {save_path}")
+    for i, res in enumerate(fold_results):
+        h = res['history']
+        axes[0].plot(h['train_loss'], '--', alpha=0.3); axes[0].plot(h['val_loss'], '-', alpha=0.6)
+        axes[1].plot(h['train_acc'], '--', alpha=0.3); axes[1].plot(h['val_acc'], '-', alpha=0.6)
+    axes[0].set_title('Loss'); axes[1].set_title('Accuracy')
+    plt.tight_layout(); plt.savefig(save_path, dpi=300); plt.close()
 
-
-# ============================================================================
-# REPORT GENERATION
-# ============================================================================
-
-def generate_classification_report(
-    y_true: np.ndarray,
-    y_pred: np.ndarray,
-    class_mapping: Dict[str, str],
-    idx_to_class: Dict[int, str],
-    save_path: Path
-):
-    """Generate and save detailed classification report."""
-    # Get class names in order
+def generate_classification_report(y_true, y_pred, y_applied, class_mapping, idx_to_class, save_path):
     target_names = [class_mapping[idx_to_class[i]] for i in range(len(class_mapping))]
+    lab_acc = accuracy_score(y_true[~y_applied], y_pred[~y_applied]) if any(~y_applied) else 0
+    app_acc = accuracy_score(y_true[y_applied], y_pred[y_applied]) if any(y_applied) else 0
     
-    # Generate report
-    report = classification_report(
-        y_true,
-        y_pred,
-        target_names=target_names,
-        digits=4
-    )
-    
-    # Calculate additional metrics
-    precision, recall, f1, support = precision_recall_fscore_support(
-        y_true, y_pred, average='weighted'
-    )
-    kappa = cohen_kappa_score(y_true, y_pred)
-    accuracy = accuracy_score(y_true, y_pred)
-    
-    # Create full report
-    full_report = f"""
+    report = f"""
 ================================================================================
-CLASSIFICATION REPORT - ROCK IMAGE CLASSIFICATION
+CLASSIFICATION REPORT - BALANCED TRAINING
 ================================================================================
-Generated: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}
+Accuracy (Lab):     {lab_acc:.4f} ({sum(~y_applied)} samples)
+Accuracy (Applied): {app_acc:.4f} ({sum(y_applied)} samples)
+Overall Accuracy:   {accuracy_score(y_true, y_pred):.4f}
+Kappa Score:        {cohen_kappa_score(y_true, y_pred):.4f}
 
-OVERALL METRICS:
-----------------
-Accuracy:          {accuracy:.4f}
-Weighted Precision:{precision:.4f}
-Weighted Recall:   {recall:.4f}
-Weighted F1-Score: {f1:.4f}
-Cohen's Kappa:     {kappa:.4f}
-
-DETAILED CLASSIFICATION REPORT:
--------------------------------
-{report}
-
-================================================================================
-LATEX TABLE FORMAT (for article):
-================================================================================
-\\begin{{table}}[h]
-\\centering
-\\begin{{tabular}}{{|l|c|c|c|c|}}
-\\hline
-\\textbf{{Classe}} & \\textbf{{Precisão}} & \\textbf{{Revocação}} & \\textbf{{F1-Score}} & \\textbf{{Suporte}} \\\\
-\\hline
+DETAILED REPORT:
+{classification_report(y_true, y_pred, target_names=target_names, digits=4)}
 """
-    
-    # Add per-class metrics to LaTeX table
-    precision_per_class, recall_per_class, f1_per_class, support_per_class = precision_recall_fscore_support(
-        y_true, y_pred, average=None
-    )
-    
-    for i, name in enumerate(target_names):
-        full_report += f"{name} & {precision_per_class[i]:.4f} & {recall_per_class[i]:.4f} & {f1_per_class[i]:.4f} & {support_per_class[i]} \\\\ \n\\hline\n"
-    
-    full_report += f"""\\textbf{{Média Ponderada}} & {precision:.4f} & {recall:.4f} & {f1:.4f} & {sum(support_per_class)} \\\\
-\\hline
-\\end{{tabular}}
-\\caption{{Métricas de classificação por classe de rocha.}}
-\\label{{tab:classification_metrics}}
-\\end{{table}}
-================================================================================
-"""
-    
-    # Save report
-    with open(save_path, 'w', encoding='utf-8') as f:
-        f.write(full_report)
-    
-    print(f"Classification report saved to: {save_path}")
-    return full_report
+    with open(save_path, 'w', encoding='utf-8') as f: f.write(report)
+    print(f"Report saved: {save_path}")
 
-
-def save_training_summary(
-    best_params: Dict,
-    cv_result: Dict,
-    grid_results_df: pd.DataFrame,
-    class_distribution: Dict,
-    save_dir: Path
-):
-    """Save comprehensive training summary."""
-    # Save grid search results
-    grid_results_df.to_csv(save_dir / 'grid_search_results.csv', index=False)
+def train_final_model(dataset, params, epochs, device, save_path):
+    print("\nTraining Final Balanced Model...")
+    ds = RockDataset(dataset.root_dir, dataset.class_mapping, get_train_transforms(), dataset.exclude_folders)
+    sampler = torch.utils.data.WeightedRandomSampler(ds.get_sample_weights(), len(ds))
+    loader = DataLoader(ds, batch_size=params['batch_size'], sampler=sampler)
+    model = RockClassifier(len(dataset.classes)).to(device)
+    criterion = nn.CrossEntropyLoss(weight=get_class_weights(dataset.get_labels(), len(dataset.classes)).to(device))
+    optimizer = get_optimizer(model, params['optimizer'], params['learning_rate'])
     
-    # Create summary JSON
-    summary = {
-        'timestamp': datetime.now().isoformat(),
-        'best_hyperparameters': best_params,
-        'cross_validation_results': {
-            'mean_accuracy': float(cv_result['mean_accuracy']),
-            'std_accuracy': float(cv_result['std_accuracy']),
-            'fold_accuracies': [float(r['best_val_acc']) for r in cv_result['fold_results']]
-        },
-        'dataset_info': {
-            'total_samples': sum(class_distribution.values()),
-            'class_distribution': class_distribution
-        },
-        'training_config': {
-            'model': 'ResNet18 (pretrained)',
-            'image_size': Config.IMAGE_SIZE,
-            'n_folds': len(cv_result['fold_results']),
-            'early_stopping_patience': Config.EARLY_STOPPING_PATIENCE
-        }
-    }
-    
-    with open(save_dir / 'training_summary.json', 'w', encoding='utf-8') as f:
-        json.dump(summary, f, indent=2, ensure_ascii=False)
-    
-    print(f"Training summary saved to: {save_dir / 'training_summary.json'}")
-
-
-# ============================================================================
-# FINAL MODEL TRAINING
-# ============================================================================
-
-def train_final_model(
-    dataset: RockDataset,
-    best_params: Dict,
-    epochs: int,
-    device: torch.device,
-    save_path: Path
-) -> nn.Module:
-    """
-    Train final model on entire dataset with best hyperparameters.
-    """
-    print("\n" + "=" * 60)
-    print("TRAINING FINAL MODEL ON FULL DATASET")
-    print("=" * 60)
-    
-    # Create dataset with training transforms
-    full_dataset = RockDataset(
-        dataset.root_dir,
-        dataset.class_mapping,
-        transform=get_train_transforms(),
-        exclude_folders=dataset.exclude_folders
-    )
-    
-    # Create data loader
-    train_loader = DataLoader(
-        full_dataset,
-        batch_size=best_params['batch_size'],
-        shuffle=True,
-        num_workers=0,
-        pin_memory=True if device.type == 'cuda' else False
-    )
-    
-    # Initialize model
-    num_classes = len(dataset.classes)
-    model = RockClassifier(num_classes=num_classes).to(device)
-    
-    # Class weights
-    labels = dataset.get_labels()
-    class_weights = get_class_weights(labels, num_classes).to(device)
-    
-    # Loss and optimizer
-    criterion = nn.CrossEntropyLoss(weight=class_weights)
-    optimizer = get_optimizer(model, best_params['optimizer'], best_params['learning_rate'])
-    scheduler = optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode='min', factor=0.1, patience=3)
-    
-    # Training loop
     best_loss = float('inf')
-    
     for epoch in range(epochs):
         model.train()
-        running_loss = 0.0
-        correct = 0
-        total = 0
-        
-        pbar = tqdm(train_loader, desc=f"Epoch {epoch+1}/{epochs}")
-        for inputs, labels_batch in pbar:
-            inputs, labels_batch = inputs.to(device), labels_batch.to(device)
-            
+        l_sum, total = 0, 0
+        for x, y in tqdm(loader, desc=f"Epoch {epoch+1}"):
+            x, y = x.to(device), y.to(device)
             optimizer.zero_grad()
-            outputs = model(inputs)
-            loss = criterion(outputs, labels_batch)
-            loss.backward()
-            optimizer.step()
-            
-            running_loss += loss.item() * inputs.size(0)
-            _, predicted = outputs.max(1)
-            total += labels_batch.size(0)
-            correct += predicted.eq(labels_batch).sum().item()
-            
-            pbar.set_postfix({
-                'loss': f"{running_loss/total:.4f}",
-                'acc': f"{correct/total:.4f}"
-            })
-        
-        epoch_loss = running_loss / total
-        epoch_acc = correct / total
-        
-        scheduler.step(epoch_loss)
-        
-        if epoch_loss < best_loss:
-            best_loss = epoch_loss
+            out = model(x); loss = criterion(out, y); loss.backward(); optimizer.step()
+            l_sum += loss.item() * x.size(0); total += y.size(0)
+        if (l_sum/total) < best_loss:
+            best_loss = l_sum/total
             torch.save(model.state_dict(), save_path)
-    
-    print(f"\nFinal model saved to: {save_path}")
     return model
 
-
-# ============================================================================
-# MAIN FUNCTION
-# ============================================================================
-
 def main():
-    parser = argparse.ArgumentParser(
-        description='Rock Image Classification Training Script'
-    )
-    parser.add_argument(
-        '--data-dir',
-        type=str,
-        default=str(Config.DATASET_PATH),
-        help='Path to dataset directory'
-    )
-    parser.add_argument(
-        '--epochs',
-        type=int,
-        default=Config.DEFAULT_EPOCHS,
-        help='Number of training epochs'
-    )
-    parser.add_argument(
-        '--folds',
-        type=int,
-        default=Config.DEFAULT_N_FOLDS,
-        help='Number of cross-validation folds'
-    )
-    parser.add_argument(
-        '--no-grid-search',
-        action='store_true',
-        help='Skip grid search and use default parameters'
-    )
-    parser.add_argument(
-        '--dry-run',
-        action='store_true',
-        help='Quick test run with minimal parameters'
-    )
-    
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--data-dir', type=str, default=str(Config.DATASET_PATH))
+    parser.add_argument('--epochs', type=int, default=Config.DEFAULT_EPOCHS)
+    parser.add_argument('--folds', type=int, default=Config.DEFAULT_N_FOLDS)
+    parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
-    
-    # Set random seeds for reproducibility
-    torch.manual_seed(Config.RANDOM_SEED)
-    np.random.seed(Config.RANDOM_SEED)
     
     print("=" * 60)
     print("ROCK IMAGE CLASSIFICATION - TRAINING PIPELINE")
     print("=" * 60)
     print(f"Device: {Config.DEVICE}")
+    if torch.cuda.is_available():
+        print(f"GPU Name: {torch.cuda.get_device_name(0)}")
     print(f"Dataset path: {args.data_dir}")
     
-    # Create results directory
-    results_dir = Path(args.data_dir) / "results"
-    results_dir.mkdir(exist_ok=True)
+    results_dir = Path(args.data_dir) / "results"; results_dir.mkdir(exist_ok=True)
+    dataset = RockDataset(Path(args.data_dir), Config.CLASS_MAPPING)
     
-    # Initialize dataset (no transforms for scanning)
-    dataset = RockDataset(
-        root_dir=Path(args.data_dir),
-        class_mapping=Config.CLASS_MAPPING,
-        transform=None,
-        exclude_folders=Config.EXCLUDE_FOLDERS
-    )
+    dist = dataset.get_class_distribution()
+    print("\nDataset Summary:")
+    for k, v in dist.items(): print(f"  {Config.CLASS_MAPPING[k]}: {v['lab']} lab, {v['applied']} applied")
     
-    # Print dataset info
-    print(f"\nDataset Summary:")
-    print("-" * 40)
-    class_dist = dataset.get_class_distribution()
-    for folder, name in Config.CLASS_MAPPING.items():
-        count = class_dist.get(folder, 0)
-        print(f"  {name}: {count} images")
-    print(f"  Total: {len(dataset)} images")
+    params = {'learning_rate': 0.001, 'batch_size': 16, 'optimizer': 'Adam'}
+    if args.dry_run: args.epochs, args.folds = 2, 2
     
-    # Adjust parameters for dry run
-    if args.dry_run:
-        print("\n*** DRY RUN MODE ***")
-        args.epochs = 2
-        args.folds = 2
-        Config.GRID_SEARCH_PARAMS = {
-            'learning_rate': [0.001],
-            'batch_size': [16],
-            'optimizer': ['Adam']
-        }
+    cv_res = run_cross_validation(dataset, args.folds, params['learning_rate'], params['batch_size'], params['optimizer'], args.epochs, Config.DEVICE)
     
-    # Grid Search or use defaults
-    if args.no_grid_search:
-        best_params = {
-            'learning_rate': Config.DEFAULT_LEARNING_RATE,
-            'batch_size': Config.DEFAULT_BATCH_SIZE,
-            'optimizer': 'Adam'
-        }
-        print(f"\nUsing default parameters: {best_params}")
-        
-        # Run cross-validation with default params
-        cv_result = run_cross_validation(
-            dataset=dataset,
-            n_folds=args.folds,
-            learning_rate=best_params['learning_rate'],
-            batch_size=best_params['batch_size'],
-            optimizer_name=best_params['optimizer'],
-            epochs=args.epochs,
-            device=Config.DEVICE,
-            patience=Config.EARLY_STOPPING_PATIENCE
-        )
-        grid_results_df = pd.DataFrame([{
-            **best_params,
-            'mean_accuracy': cv_result['mean_accuracy'],
-            'std_accuracy': cv_result['std_accuracy']
-        }])
-    else:
-        # Perform grid search
-        best_params, grid_results_df, cv_result = grid_search(
-            dataset=dataset,
-            param_grid=Config.GRID_SEARCH_PARAMS,
-            n_folds=args.folds,
-            epochs=args.epochs,
-            device=Config.DEVICE,
-            patience=Config.EARLY_STOPPING_PATIENCE
-        )
+    print(f"\nMean Accuracy: {cv_res['mean_accuracy']:.4f}")
+    plot_confusion_matrix(cv_res['all_labels'], cv_res['all_preds'], [Config.CLASS_MAPPING[dataset.idx_to_class[i]] for i in range(len(dataset.classes))], results_dir / 'confusion_matrix.png')
+    plot_learning_curves(cv_res['fold_results'], results_dir / 'learning_curves.png')
+    generate_classification_report(cv_res['all_labels'], cv_res['all_preds'], cv_res['all_is_applied'], Config.CLASS_MAPPING, dataset.idx_to_class, results_dir / 'classification_report.txt')
     
-    # Print cross-validation results
-    print(f"\n{'='*60}")
-    print("CROSS-VALIDATION RESULTS")
-    print(f"{'='*60}")
-    print(f"Mean Accuracy: {cv_result['mean_accuracy']:.4f} ± {cv_result['std_accuracy']:.4f}")
-    
-    # Generate visualizations
-    print("\nGenerating visualizations...")
-    
-    # Confusion matrix
-    plot_confusion_matrix(
-        cv_result['all_labels'],
-        cv_result['all_preds'],
-        [Config.CLASS_MAPPING[dataset.idx_to_class[i]] for i in range(len(Config.CLASS_MAPPING))],
-        results_dir / 'confusion_matrix.png'
-    )
-    
-    # Learning curves
-    plot_learning_curves(
-        cv_result['fold_results'],
-        results_dir / 'learning_curves.png'
-    )
-    
-    # Classification report
-    generate_classification_report(
-        cv_result['all_labels'],
-        cv_result['all_preds'],
-        Config.CLASS_MAPPING,
-        dataset.idx_to_class,
-        results_dir / 'classification_report.txt'
-    )
-    
-    # Save training summary
-    save_training_summary(
-        best_params,
-        cv_result,
-        grid_results_df,
-        class_dist,
-        results_dir
-    )
-    
-    # Train final model on full dataset
-    final_model = train_final_model(
-        dataset=dataset,
-        best_params=best_params,
-        epochs=args.epochs,
-        device=Config.DEVICE,
-        save_path=results_dir / 'best_model.pth'
-    )
-    
-    print("\n" + "=" * 60)
-    print("TRAINING COMPLETE!")
-    print("=" * 60)
-    print(f"\nResults saved to: {results_dir}")
-    print("\nGenerated files:")
-    for f in results_dir.iterdir():
-        print(f"  - {f.name}")
+    train_final_model(dataset, params, args.epochs, Config.DEVICE, results_dir / 'best_model.pth')
+    print("\nTraining Complete! Results in:", results_dir)
 
-
-if __name__ == '__main__':
-    main()
+if __name__ == '__main__': main()

@@ -1,6 +1,7 @@
 import torch
 import torch.nn as nn
 from torchvision import models
+import os
 
 class RockClassifier(nn.Module):
     def __init__(self, num_classes: int, freeze_backbone: bool = True):
@@ -27,10 +28,8 @@ caminho_modelo = 'dataset/results/best_model.pth'
 
 model = RockClassifier(num_classes=NUM_CLASSES) 
 
-
 model.load_state_dict(torch.load(caminho_modelo, map_location=torch.device('cpu')))
 model.eval()
-
 dummy_input = torch.randn(1, 3, 224, 224)
 
 torch.onnx.export(
@@ -38,9 +37,11 @@ torch.onnx.export(
     dummy_input,
     "best_model.onnx",
     export_params=True,
-    opset_version=13,
+    opset_version=18,
     input_names=['input'],
     output_names=['output']
 )
-
-print("Arquivo gerado com sucesso!")
+print("Iniciando a conversão de ONNX para TFLite")
+comando = "onnx2tf -i best_model.onnx -o modelo_mobile"
+os.system(comando)
+print("Arquivo gerado")

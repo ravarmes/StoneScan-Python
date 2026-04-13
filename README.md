@@ -159,12 +159,28 @@ python train_rock_classifier.py
 
 # Com Grid Search para otimização de hiperparâmetros
 python train_rock_classifier.py --grid-search
-
+```bash
 # Especificando parâmetros customizados
 python train_rock_classifier.py --epochs 50 --batch-size 32 --learning-rate 0.0005
 ```
 
+## :whale: Execução via Docker (Recomendado) <a name="-docker"/></a>
+
+Para garantir um ambiente de treinamento reproduzível com suporte a GPU NVIDIA (CUDA), você pode utilizar o Docker:
+
+### 1. Construir a Imagem:
+```powershell
+docker build -t stonescan-image .
+```
+
+### 2. Rodar o Container (PowerShell):
+O comando abaixo mapeia sua pasta local para dentro do container, permitindo que os resultados e modelos gerados sejam salvos automaticamente no seu computador:
+```powershell
+docker run -it --gpus all -v "$($PWD.Path):/app" stonescan-image bash
+```
+
 ## :bar_chart: Resultados <a name="-results"/></a>
+
 
 Após o treinamento, os seguintes arquivos são gerados na pasta `results/`:
 
