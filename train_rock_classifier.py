@@ -49,6 +49,25 @@ warnings.filterwarnings('ignore')
 # CONFIGURATION
 # ============================================================================
 
+def load_class_mapping() -> Dict[str, str]:
+    """Loads the class mapping dynamically from classes.json, falling back to defaults if not found."""
+    path = Path(__file__).parent / "classes.json"
+    if path.exists():
+        try:
+            with open(path, 'r', encoding='utf-8') as f:
+                mapping = json.load(f)
+                print(f"[OK] Mapeamento de classes carregado: {len(mapping)} classes encontradas")
+                return mapping
+        except Exception as e:
+            print(f"[AVISO] Falha ao carregar classes.json ({e}). Usando classes padrao.")
+    return {
+        'g-03': 'Granito Branco Itaúnas',
+        'm-02': 'Mármore Matarazzo',
+        'q-01': 'Quartzito Perla',
+        'q-02': 'Quartzito Wakanda',
+        'q-03': 'Quartzito Verde Gaya'
+    }
+
 class Config:
     """Configuration class for training parameters."""
     
@@ -57,13 +76,7 @@ class Config:
     RESULTS_PATH = Path(__file__).parent / "results"
     
     # Class mapping (folder_name -> display_name)
-    CLASS_MAPPING = {
-        'g-03': 'Granito Branco Itaúnas',
-        'm-02': 'Mármore Matarazzo',
-        'q-01': 'Quartzito Perla',
-        'q-02': 'Quartzito Wakanda',
-        'q-03': 'Quartzito Verde Gaya'
-    }
+    CLASS_MAPPING = load_class_mapping()
     
     # Folders to exclude from dataset
     EXCLUDE_FOLDERS = ['backup_originals']
@@ -244,21 +257,46 @@ def get_class_weights(labels: np.ndarray, num_classes: int) -> torch.Tensor:
     counts = np.bincount(labels, minlength=num_classes)
     return torch.FloatTensor(len(labels) / (num_classes * counts + 1e-6))
 
-def get_optimizer(model, name, lr):
-    if name == 'Adam': return optim.Adam(model.parameters(), lr=lr)
-    if name == 'AdamW': return optim.AdamW(model.parameters(), lr=lr, weight_decay=0.01)
-    return optim.SGD(model.parameters(), lr=lr, momentum=0.9)
+def get_optimizer(model, name, lr, fine_tune=False):
+    if fine_tune:
+        backbone_params = []
+        head_params = []
+        for name_p, param in model.named_parameters():
+            if 'backbone.fc' in name_p:
+                head_params.append(param)
+            else:
+                backbone_params.append(param)
+        params = [
+            {'params': backbone_params, 'lr': lr / 10.0},
+            {'params': head_params, 'lr': lr}
+        ]
+    else:
+        params = model.parameters()
+        
+    if name == 'Adam': return optim.Adam(params, lr=lr)
+    if name == 'AdamW': return optim.AdamW(params, lr=lr, weight_decay=0.01)
+    return optim.SGD(params, lr=lr, momentum=0.9)
 
-def train_epoch(model, loader, criterion, optimizer, device):
+def train_epoch(model, loader, criterion, optimizer, device, scaler=None):
     model.train()
     loss_sum, correct, total = 0, 0, 0
     for inputs, labels in loader:
         inputs, labels = inputs.to(device), labels.to(device)
         optimizer.zero_grad()
-        outputs = model(inputs)
-        loss = criterion(outputs, labels)
-        loss.backward()
-        optimizer.step()
+        
+        if scaler is not None and device.type == 'cuda':
+            with torch.cuda.amp.autocast():
+                outputs = model(inputs)
+                loss = criterion(outputs, labels)
+            scaler.scale(loss).backward()
+            scaler.step(optimizer)
+            scaler.update()
+        else:
+            outputs = model(inputs)
+            loss = criterion(outputs, labels)
+            loss.backward()
+            optimizer.step()
+            
         loss_sum += loss.item() * inputs.size(0)
         _, pred = outputs.max(1)
         total += labels.size(0)
@@ -283,17 +321,19 @@ def validate(model, loader, criterion, device):
 # CROSS-VALIDATION
 # ============================================================================
 
-def train_fold(train_loader, val_loader, num_classes, class_weights, lr, opt_name, epochs, device, patience):
-    model = RockClassifier(num_classes).to(device)
+def train_fold(train_loader, val_loader, num_classes, class_weights, lr, opt_name, epochs, device, patience, fine_tune=False, use_amp=True):
+    model = RockClassifier(num_classes, freeze_backbone=not fine_tune).to(device)
     criterion = nn.CrossEntropyLoss(weight=class_weights.to(device))
-    optimizer = get_optimizer(model, opt_name, lr)
+    optimizer = get_optimizer(model, opt_name, lr, fine_tune=fine_tune)
     scheduler = optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode='max', factor=0.1, patience=3)
     early_stopping = EarlyStopping(patience=patience)
     history = {'train_loss': [], 'train_acc': [], 'val_loss': [], 'val_acc': []}
     best_acc, best_preds, best_labels = 0, None, None
     
+    scaler = torch.cuda.amp.GradScaler() if (use_amp and device.type == 'cuda') else None
+    
     for epoch in range(epochs):
-        t_loss, t_acc = train_epoch(model, train_loader, criterion, optimizer, device)
+        t_loss, t_acc = train_epoch(model, train_loader, criterion, optimizer, device, scaler=scaler)
         v_loss, v_acc, v_preds, v_labels = validate(model, val_loader, criterion, device)
         scheduler.step(v_acc)
         for k, v in zip(history.keys(), [t_loss, t_acc, v_loss, v_acc]): history[k].append(v)
@@ -303,7 +343,7 @@ def train_fold(train_loader, val_loader, num_classes, class_weights, lr, opt_nam
     early_stopping.load_best_model(model)
     return {'history': history, 'best_val_acc': best_acc, 'best_preds': best_preds, 'best_labels': best_labels, 'model_state': model.state_dict(), 'epochs_trained': len(history['train_loss'])}
 
-def run_cross_validation(dataset, n_folds, lr, bs, opt_name, epochs, device, patience=7, verbose=True):
+def run_cross_validation(dataset, n_folds, lr, bs, opt_name, epochs, device, patience=7, verbose=True, fine_tune=False, use_amp=True):
     labels = dataset.get_labels()
     skf = StratifiedKFold(n_splits=n_folds, shuffle=True, random_state=Config.RANDOM_SEED)
     fold_results, all_preds, all_labels, all_applied = [], [], [], []
@@ -336,7 +376,7 @@ def run_cross_validation(dataset, n_folds, lr, bs, opt_name, epochs, device, pat
             pin_memory=True if device.type == 'cuda' else False
         )
         
-        res = train_fold(train_loader, val_loader, len(dataset.classes), get_class_weights(labels, len(dataset.classes)), lr, opt_name, epochs, device, patience)
+        res = train_fold(train_loader, val_loader, len(dataset.classes), get_class_weights(labels, len(dataset.classes)), lr, opt_name, epochs, device, patience, fine_tune=fine_tune, use_amp=use_amp)
         fold_results.append(res)
         all_preds.extend(res['best_preds'])
         all_labels.extend(res['best_labels'])
@@ -386,15 +426,16 @@ DETAILED REPORT:
     with open(save_path, 'w', encoding='utf-8') as f: f.write(report)
     print(f"Report saved: {save_path}")
 
-def train_final_model(dataset, params, epochs, device, save_path):
+def train_final_model(dataset, params, epochs, device, save_path, fine_tune=False, use_amp=True):
     print("\nTraining Final Balanced Model...")
     ds = RockDataset(dataset.root_dir, dataset.class_mapping, get_train_transforms(), dataset.exclude_folders)
     sampler = torch.utils.data.WeightedRandomSampler(ds.get_sample_weights(), len(ds))
     loader = DataLoader(ds, batch_size=params['batch_size'], sampler=sampler)
-    model = RockClassifier(len(dataset.classes)).to(device)
+    model = RockClassifier(len(dataset.classes), freeze_backbone=not fine_tune).to(device)
     criterion = nn.CrossEntropyLoss(weight=get_class_weights(dataset.get_labels(), len(dataset.classes)).to(device))
-    optimizer = get_optimizer(model, params['optimizer'], params['learning_rate'])
+    optimizer = get_optimizer(model, params['optimizer'], params['learning_rate'], fine_tune=fine_tune)
     
+    scaler = torch.cuda.amp.GradScaler() if (use_amp and device.type == 'cuda') else None
     best_loss = float('inf')
     for epoch in range(epochs):
         model.train()
@@ -402,8 +443,22 @@ def train_final_model(dataset, params, epochs, device, save_path):
         for x, y in tqdm(loader, desc=f"Epoch {epoch+1}"):
             x, y = x.to(device), y.to(device)
             optimizer.zero_grad()
-            out = model(x); loss = criterion(out, y); loss.backward(); optimizer.step()
-            l_sum += loss.item() * x.size(0); total += y.size(0)
+            
+            if scaler is not None and device.type == 'cuda':
+                with torch.cuda.amp.autocast():
+                    out = model(x)
+                    loss = criterion(out, y)
+                scaler.scale(loss).backward()
+                scaler.step(optimizer)
+                scaler.update()
+            else:
+                out = model(x)
+                loss = criterion(out, y)
+                loss.backward()
+                optimizer.step()
+                
+            l_sum += loss.item() * x.size(0)
+            total += y.size(0)
         if (l_sum/total) < best_loss:
             best_loss = l_sum/total
             torch.save(model.state_dict(), save_path)
@@ -415,7 +470,12 @@ def main():
     parser.add_argument('--epochs', type=int, default=Config.DEFAULT_EPOCHS)
     parser.add_argument('--folds', type=int, default=Config.DEFAULT_N_FOLDS)
     parser.add_argument('--dry-run', action='store_true')
+    parser.add_argument('--fine-tune', action='store_true', help='Enable backbone fine-tuning during training')
+    parser.add_argument('--no-amp', action='store_true', help='Disable Automatic Mixed Precision (AMP)')
     args = parser.parse_args()
+    
+    use_amp = not args.no_amp
+    fine_tune = args.fine_tune
     
     print("=" * 60)
     print("ROCK IMAGE CLASSIFICATION - TRAINING PIPELINE")
@@ -424,25 +484,29 @@ def main():
     if torch.cuda.is_available():
         print(f"GPU Name: {torch.cuda.get_device_name(0)}")
     print(f"Dataset path: {args.data_dir}")
+    print(f"Fine-Tuning: {fine_tune}")
+    print(f"AMP (Precisao Mista): {use_amp}")
     
     results_dir = Path(args.data_dir) / "results"; results_dir.mkdir(exist_ok=True)
     dataset = RockDataset(Path(args.data_dir), Config.CLASS_MAPPING)
     
     dist = dataset.get_class_distribution()
     print("\nDataset Summary:")
-    for k, v in dist.items(): print(f"  {Config.CLASS_MAPPING[k]}: {v['lab']} lab, {v['applied']} applied")
+    for k, v in dist.items(): 
+        cls_display = Config.CLASS_MAPPING.get(k, k)
+        print(f"  {cls_display}: {v['lab']} lab, {v['applied']} applied")
     
     params = {'learning_rate': 0.001, 'batch_size': 16, 'optimizer': 'Adam'}
     if args.dry_run: args.epochs, args.folds = 2, 2
     
-    cv_res = run_cross_validation(dataset, args.folds, params['learning_rate'], params['batch_size'], params['optimizer'], args.epochs, Config.DEVICE)
+    cv_res = run_cross_validation(dataset, args.folds, params['learning_rate'], params['batch_size'], params['optimizer'], args.epochs, Config.DEVICE, fine_tune=fine_tune, use_amp=use_amp)
     
     print(f"\nMean Accuracy: {cv_res['mean_accuracy']:.4f}")
     plot_confusion_matrix(cv_res['all_labels'], cv_res['all_preds'], [Config.CLASS_MAPPING[dataset.idx_to_class[i]] for i in range(len(dataset.classes))], results_dir / 'confusion_matrix.png')
     plot_learning_curves(cv_res['fold_results'], results_dir / 'learning_curves.png')
     generate_classification_report(cv_res['all_labels'], cv_res['all_preds'], cv_res['all_is_applied'], Config.CLASS_MAPPING, dataset.idx_to_class, results_dir / 'classification_report.txt')
     
-    train_final_model(dataset, params, args.epochs, Config.DEVICE, results_dir / 'best_model.pth')
+    train_final_model(dataset, params, args.epochs, Config.DEVICE, results_dir / 'best_model.pth', fine_tune=fine_tune, use_amp=use_amp)
     print("\nTraining Complete! Results in:", results_dir)
 
 if __name__ == '__main__': main()

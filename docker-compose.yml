@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  # Servico para rodar com GPU
+  train:
+    build: .
+    image: stonescan-image
+    volumes:
+      - .:/app
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    stdin_open: true
+    tty: true
+    command: bash
+
+  # Servico para rodar em modo CPU
+  train-cpu:
+    build: .
+    image: stonescan-image
+    volumes:
+      - .:/app
+    stdin_open: true
+    tty: true
+    command: bash

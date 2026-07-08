@@ -31,15 +31,18 @@ O projeto é resultado de uma colaboração multidisciplinar entre estudantes de
 
 ## :rock: Classes de Rochas <a name="-classes"/></a>
 
-O modelo é treinado para classificar as seguintes 5 classes de rochas ornamentais:
+O modelo suporta mapeamento dinâmico de classes através do arquivo `classes.json`. As seguintes 8 classes de rochas ornamentais estão pré-mapeadas no projeto:
 
 | Código da Pasta | Nome Comercial |
 |-----------------|----------------|
-| g-03 | Granito Branco Itaúnas |
-| m-02 | Mármore Matarazzo |
-| q-01 | Quartzito Perla |
-| q-02 | Quartzito Wakanda |
-| q-03 | Quartzito Verde Gaya |
+| g-01            | Granito Cinza Castelo |
+| g-03            | Granito Branco Itaúnas |
+| g-04            | Granito Preto Via Láctea |
+| m-01            | Mármore Arabescato Super White |
+| m-02            | Mármore Matarazzo |
+| q-01            | Quartzito Perla |
+| q-02            | Quartzito Wakanda |
+| q-03            | Quartzito Verde Gaya |
 
 ## :notebook_with_decorative_cover: Arquitetura do Sistema <a name="-architecture"/></a>
 
@@ -50,17 +53,20 @@ O modelo é treinado para classificar as seguintes 5 classes de rochas ornamenta
 ```
 StoneScan-Python/
 ├── dataset/                    # Pasta com as imagens de treinamento
-│   ├── g-03/                   # Granito Branco Itaúnas
-│   ├── m-02/                   # Mármore Matarazzo
-│   ├── q-01/                   # Quartzito Perla
-│   ├── q-02/                   # Quartzito Wakanda
-│   └── q-03/                   # Quartzito Verde Gaya
+│   ├── g-01/, g-03/, g-04/     # Subpastas de Granitos
+│   ├── m-01/, m-02/            # Subpastas de Mármores
+│   └── q-01/, q-02/, q-03/     # Subpastas de Quartzitos
 ├── results/                    # Resultados do treinamento (gerado automaticamente)
 │   ├── confusion_matrix.png
 │   ├── learning_curves.png
 │   ├── classification_report.txt
 │   └── best_model.pth
-├── assets/                     # Logos e imagens do projeto
+├── scripts/                    # Scripts auxiliares
+│   ├── export_to_tflite.py     # Converte modelo PyTorch para TFLite
+│   └── benchmark_accuracy.py   # Valida a precisão e latência do TFLite
+├── classes.json                # Mapeamento dinâmico de classes
+├── docker-compose.yml          # Orquestração do Docker Compose
+├── Dockerfile                  # Receita da imagem Docker
 ├── train_rock_classifier.py    # Script principal de treinamento
 ├── requirements.txt            # Dependências do projeto
 └── README.md
@@ -157,26 +163,44 @@ dataset/
 # Treinamento padrão com validação cruzada
 python train_rock_classifier.py
 
-# Com Grid Search para otimização de hiperparâmetros
-python train_rock_classifier.py --grid-search
-```bash
+# Treinamento com Fine-Tuning do backbone (recomendado para melhor precisão)
+python train_rock_classifier.py --fine-tune
+
+# Sem Precisão Mista (AMP) se não possuir suporte
+python train_rock_classifier.py --no-amp
+
 # Especificando parâmetros customizados
 python train_rock_classifier.py --epochs 50 --batch-size 32 --learning-rate 0.0005
 ```
 
-## :whale: Execução via Docker (Recomendado) <a name="-docker"/></a>
+## :whale: Execução via Docker Compose (Recomendado) <a name="-docker"/></a>
 
-Para garantir um ambiente de treinamento reproduzível com suporte a GPU NVIDIA (CUDA), você pode utilizar o Docker:
+Para garantir um ambiente de treinamento reproduzível e evitar incompatibilidades de comandos entre Windows e Linux, utilize o Docker Compose:
 
 ### 1. Construir a Imagem:
-```powershell
-docker build -t stonescan-image .
+```bash
+docker compose build
 ```
 
-### 2. Rodar o Container (PowerShell):
-O comando abaixo mapeia sua pasta local para dentro do container, permitindo que os resultados e modelos gerados sejam salvos automaticamente no seu computador:
-```powershell
-docker run -it --gpus all -v "$($PWD.Path):/app" stonescan-image bash
+### 2. Rodar o Container:
+O comando mapeia a sua pasta atual para dentro do contêiner e configura o acesso à GPU/CPU de forma idêntica no Windows e no Linux:
+
+*   **Computadores com GPU**:
+    ```bash
+    docker compose run --rm train
+    ```
+*   **Computadores sem GPU**:
+    ```bash
+    docker compose run --rm train-cpu
+    ```
+
+Após entrar no console do contêiner, você poderá rodar o treinamento e a conversão normalmente:
+```bash
+# Para testar o ambiente
+python train_rock_classifier.py --dry-run
+
+# Para treinar
+python train_rock_classifier.py --fine-tune
 ```
 
 ## :bar_chart: Resultados <a name="-results"/></a>

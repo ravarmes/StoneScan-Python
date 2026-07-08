@@ -7,22 +7,38 @@ from pathlib import Path
 from torchvision import models, transforms
 import tensorflow as tf
 from tqdm import tqdm
+import json
 
 # ============================================================================
 # CONFIGURAÇÃO E CARREGAMENTO
 # ============================================================================
 
-CLASS_MAPPING = {
-    'g-03': 'Granito Branco Itaúnas',
-    'm-02': 'Mármore Matarazzo',
-    'q-01': 'Quartzito Perla',
-    'q-02': 'Quartzito Wakanda',
-    'q-03': 'Quartzito Verde Gaya'
-}
+# Encontra a raiz do projeto (onde esta o classes.json)
+script_dir = Path(__file__).parent.parent
+classes_json_path = script_dir / "classes.json"
+
+def load_class_mapping():
+    if classes_json_path.exists():
+        try:
+            with open(classes_json_path, 'r', encoding='utf-8') as f:
+                mapping = json.load(f)
+                print(f"[OK] Carregadas {len(mapping)} classes do classes.json para o benchmark")
+                return mapping
+        except Exception as e:
+            print(f"[AVISO] Erro ao carregar classes.json ({e}). Usando fallback.")
+    return {
+        'g-03': 'Granito Branco Itaúnas',
+        'm-02': 'Mármore Matarazzo',
+        'q-01': 'Quartzito Perla',
+        'q-02': 'Quartzito Wakanda',
+        'q-03': 'Quartzito Verde Gaya'
+    }
+
+CLASS_MAPPING = load_class_mapping()
 CLASSES = list(CLASS_MAPPING.keys())
 
-PYTORCH_MODEL_PATH = 'dataset/results/best_model.pth'
-TFLITE_MODEL_PATH = 'modelo_mobile/model_float16.tflite' 
+PYTORCH_MODEL_PATH = str(script_dir / 'dataset' / 'results' / 'best_model.pth')
+TFLITE_MODEL_PATH = str(script_dir / 'modelo_mobile' / 'best_model_float16.tflite')
 
 IMAGE_SIZE = 224
 preprocess = transforms.Compose([
