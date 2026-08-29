@@ -37,8 +37,19 @@ def load_class_mapping():
 CLASS_MAPPING = load_class_mapping()
 CLASSES = list(CLASS_MAPPING.keys())
 
-PYTORCH_MODEL_PATH = str(script_dir / 'dataset' / 'results' / 'best_model.pth')
-TFLITE_MODEL_PATH = str(script_dir / 'modelo_mobile' / 'best_model_float16.tflite')
+possible_model_paths = [
+    script_dir.parent / "resultado treinamento 08.26" / "results" / "best_model.pth",
+    script_dir / 'dataset' / 'results' / 'best_model.pth'
+]
+
+PYTORCH_MODEL_PATH = None
+for p in possible_model_paths:
+    if p.exists():
+        PYTORCH_MODEL_PATH = str(p)
+        break
+
+if not PYTORCH_MODEL_PATH:
+    PYTORCH_MODEL_PATH = str(possible_model_paths[-1])
 
 IMAGE_SIZE = 224
 preprocess = transforms.Compose([
@@ -107,7 +118,16 @@ def test_tflite(tflite_path, image_paths, labels):
     for img_path, label in tqdm(zip(image_paths, labels), total=len(labels)):
         try:
             img = Image.open(img_path).convert('RGB')
+            # preprocess generates shape (1, 3, 224, 224) [NCHW]
             img_tensor = preprocess(img).unsqueeze(0).numpy()
+            
+            # Check expected shape by TFLite model
+            expected_shape = input_details[0]['shape']
+            
+            # If model expects NHWC (1, 224, 224, 3), transpose from NCHW
+            if list(expected_shape) == [1, 224, 224, 3] and img_tensor.shape == (1, 3, 224, 224):
+                img_tensor = np.transpose(img_tensor, (0, 2, 3, 1))
+                
             input_data = img_tensor.astype(np.float32)
             
             start_time = time.time()
@@ -120,9 +140,10 @@ def test_tflite(tflite_path, image_paths, labels):
             if pred == label:
                 correct += 1
         except Exception as e:
-            continue
+            print(f"Error evaluating image {img_path}: {e}")
+            break # Break on first error to avoid spamming
             
-    acc = (correct / len(labels)) * 100 if labels else 0
+    acc = (correct / len(latencies)) * 100 if latencies else 0
     avg_lat = np.mean(latencies) * 1000 if latencies else 0
     return acc, avg_lat
 
@@ -131,7 +152,7 @@ def test_tflite(tflite_path, image_paths, labels):
 # ============================================================================
 
 if __name__ == "__main__":
-    dataset_root = Path("dataset")
+    dataset_root = script_dir / "dataset"
     image_paths = []
     labels = []
     
@@ -164,7 +185,8 @@ if __name__ == "__main__":
 
     #Benchmark TFLite 
     tflite_results = []
-    tflite_files = list(Path("modelo_mobile").rglob("*.tflite"))
+    modelo_mobile_dir = script_dir / "modelo_mobile"
+    tflite_files = list(modelo_mobile_dir.rglob("*.tflite"))
     
     if not tflite_files:
         print("Aviso: Nenhum modelo TFLite encontrado na pasta 'modelo_mobile'.")
