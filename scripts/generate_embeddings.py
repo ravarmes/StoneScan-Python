@@ -121,6 +121,7 @@ def main():
         model_path = Path(args.model_path)
     else:
         candidates = [
+            script_dir / "results" / "best_model.pth",
             script_dir.parent / "resultado treinamento 08.26" / "results" / "best_model.pth",
             script_dir / "dataset" / "results" / "best_model.pth",
         ]

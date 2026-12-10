@@ -52,27 +52,26 @@ O modelo suporta mapeamento dinâmico de classes através do arquivo `classes.js
 
 ```
 StoneScan-Python/
-├── dataset/                    # Pasta com as imagens de treinamento
-│   ├── g-01/, g-03/, g-04/     # Subpastas de Granitos
-│   ├── m-01/, m-02/            # Subpastas de Mármores
-│   └── q-01/, q-02/, q-03/     # Subpastas de Quartzitos
-├── results/                    # Resultados do treinamento (gerado automaticamente)
-│   ├── confusion_matrix.png
-│   ├── learning_curves.png
-│   ├── classification_report.txt
-│   └── best_model.pth
-├── scripts/                    # Scripts auxiliares
-│   ├── export_to_tflite.py      # Converte modelo PyTorch para TFLite
-│   ├── benchmark_accuracy.py    # Valida a precisão e latência do TFLite
+├── _amostras/                  # Pequeno conjunto de imagens de referência
+├── assets/                     # Logos, figuras e centróides OOD
+├── latex/                      # Fontes e figuras do artigo
+├── modelo_mobile/              # Saída local da conversão (não versionada)
+├── scripts/
+│   ├── benchmark_accuracy.py
+│   ├── export_to_tflite.py
+│   ├── generate_embeddings.py
 │   └── evaluation/
-│       └── avaliar_teste_app.py # Avalia o pipeline TFLite/OOD do aplicativo
-├── classes.json                # Mapeamento dinâmico de classes
-├── docker-compose.yml          # Orquestração do Docker Compose
-├── Dockerfile                  # Receita da imagem Docker
-├── train_rock_classifier.py    # Script principal de treinamento
-├── requirements.txt            # Dependências do projeto
-└── README.md
+│       └── avaliar_teste_app.py
+├── classes.json                # Mapeamento de pastas para classes
+├── Dockerfile
+├── docker-compose.yml
+├── requirements.txt
+└── train_rock_classifier.py    # Script principal de treinamento
 ```
+
+`dataset/`, `results/` e `venv/` são diretórios locais ignorados pelo Git. O dataset deve ser baixado separadamente; os resultados são gerados pelo treinamento e pela avaliação.
+
+Após o treinamento, `scripts/export_to_tflite.py` procura primeiro `results/best_model.pth`, gera um ONNX intermediário na raiz e exporta os modelos TFLite para `modelo_mobile/`. O ONNX e a pasta de exportação são ignorados pelo Git. O benchmark depende desses arquivos gerados localmente.
 
 ## :gear: Características Técnicas <a name="-features"/></a>
 
@@ -101,10 +100,11 @@ StoneScan-Python/
 - Python 3.8+
 - PyTorch 2.0+
 - torchvision 0.15+
-- NumPy, Pandas
+- NumPy, Pandas, Pillow e pillow-heif
 - scikit-learn
 - Matplotlib, Seaborn
 - tqdm
+- TensorFlow para executar e converter modelos TFLite
 
 GPU com suporte CUDA é recomendada para treinamento mais rápido.
 
@@ -119,14 +119,21 @@ cd StoneScan-Python
 ### 2. Crie um ambiente virtual (recomendado):
 ```bash
 python -m venv venv
-venv\Scripts\activate  # Windows
-# ou
-source venv/bin/activate  # Linux/Mac
+```
+
+No Windows PowerShell:
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+No macOS/Linux:
+```bash
+source venv/bin/activate
 ```
 
 ### 3. Instale as dependências:
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ### 4. Baixe o dataset do Kaggle:
@@ -175,6 +182,15 @@ python train_rock_classifier.py --no-amp
 python train_rock_classifier.py --epochs 50 --batch-size 32 --learning-rate 0.0005
 ```
 
+### 6. Exportar e comparar os modelos móveis
+
+Após o treinamento, gere os modelos TFLite e execute o benchmark:
+
+```bash
+python scripts/export_to_tflite.py
+python scripts/benchmark_accuracy.py
+```
+
 ### Avaliar o modelo do aplicativo
 
 O script `scripts/evaluation/avaliar_teste_app.py` compara as predições do modelo TFLite e do detector OOD com imagens organizadas em subpastas por classe. As imagens de teste não fazem parte deste repositório.
@@ -188,7 +204,13 @@ python scripts/evaluation/avaliar_teste_app.py \
   --centroids-path "../StoneScan-ReactNative/assets/rock_centroids.json"
 ```
 
-Os relatórios são gravados em `results/app-test/` por padrão. O diretório `results/` é ignorado pelo Git.
+Esse exemplo usa continuações de linha do Bash. No PowerShell, execute em uma linha:
+
+```powershell
+python scripts/evaluation/avaliar_teste_app.py --test-dir "..\Teste app" --model-path "..\StoneScan-ReactNative\assets\best_model_float16.tflite" --centroids-path "..\StoneScan-ReactNative\assets\rock_centroids.json"
+```
+
+O diretório de imagens de teste não é distribuído no repositório. Os caminhos também podem ser informados com `--test-dir`, `--model-path` e `--centroids-path` quando os repositórios não estiverem lado a lado. Os relatórios são gravados em `results/app-test/` por padrão, dentro do diretório local ignorado pelo Git.
 
 ## :whale: Execução via Docker Compose (Recomendado) <a name="-docker"/></a>
 

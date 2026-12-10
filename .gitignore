@@ -41,6 +41,8 @@ logs/
 *.h5
 *.pb
 *.tflite
+*.onnx
+*.onnx.data
 saved_model/
 best_model.keras
 *.pth
@@ -49,6 +51,7 @@ best_model.keras
 # Project specific
 results/
 dataset/
+modelo_mobile/
 training.log
 training_history.png
 

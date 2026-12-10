@@ -38,6 +38,7 @@ CLASS_MAPPING = load_class_mapping()
 CLASSES = list(CLASS_MAPPING.keys())
 
 possible_model_paths = [
+    script_dir / "results" / "best_model.pth",
     script_dir.parent / "resultado treinamento 08.26" / "results" / "best_model.pth",
     script_dir / 'dataset' / 'results' / 'best_model.pth'
 ]
