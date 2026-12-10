@@ -62,8 +62,10 @@ StoneScan-Python/
 │   ├── classification_report.txt
 │   └── best_model.pth
 ├── scripts/                    # Scripts auxiliares
-│   ├── export_to_tflite.py     # Converte modelo PyTorch para TFLite
-│   └── benchmark_accuracy.py   # Valida a precisão e latência do TFLite
+│   ├── export_to_tflite.py      # Converte modelo PyTorch para TFLite
+│   ├── benchmark_accuracy.py    # Valida a precisão e latência do TFLite
+│   └── evaluation/
+│       └── avaliar_teste_app.py # Avalia o pipeline TFLite/OOD do aplicativo
 ├── classes.json                # Mapeamento dinâmico de classes
 ├── docker-compose.yml          # Orquestração do Docker Compose
 ├── Dockerfile                  # Receita da imagem Docker
@@ -172,6 +174,21 @@ python train_rock_classifier.py --no-amp
 # Especificando parâmetros customizados
 python train_rock_classifier.py --epochs 50 --batch-size 32 --learning-rate 0.0005
 ```
+
+### Avaliar o modelo do aplicativo
+
+O script `scripts/evaluation/avaliar_teste_app.py` compara as predições do modelo TFLite e do detector OOD com imagens organizadas em subpastas por classe. As imagens de teste não fazem parte deste repositório.
+
+No workspace local, o script usa por padrão as pastas `Teste app/` e `StoneScan-ReactNative/` como irmãs de `StoneScan-Python/`. Para informar caminhos diferentes:
+
+```bash
+python scripts/evaluation/avaliar_teste_app.py \
+  --test-dir "../Teste app" \
+  --model-path "../StoneScan-ReactNative/assets/best_model_float16.tflite" \
+  --centroids-path "../StoneScan-ReactNative/assets/rock_centroids.json"
+```
+
+Os relatórios são gravados em `results/app-test/` por padrão. O diretório `results/` é ignorado pelo Git.
 
 ## :whale: Execução via Docker Compose (Recomendado) <a name="-docker"/></a>
 
