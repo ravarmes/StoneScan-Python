@@ -1,0 +1,443 @@
+﻿arquivo,caminho_relativo,pasta_origem,classe_real,classe_predita_bruta,confianca_bruta_pct,similaridade_cosseno,status_dominio,resultado_final_app,acerto_classificacao_bruta,acerto_pipeline_app
+IMG_3501.HEIC,Teste app\CINZA CASTELO\IMAGENS\IMG_3501.HEIC,CINZA CASTELO,Granito Cinza Castelo,Granito Cinza Castelo,100.0,0.95,Dentro do Domínio,Granito Cinza Castelo,SIM,CORRETO
+IMG_3502.HEIC,Teste app\CINZA CASTELO\IMAGENS\IMG_3502.HEIC,CINZA CASTELO,Granito Cinza Castelo,Granito Cinza Castelo,100.0,0.9852,Dentro do Domínio,Granito Cinza Castelo,SIM,CORRETO
+IMG_3503.HEIC,Teste app\CINZA CASTELO\IMAGENS\IMG_3503.HEIC,CINZA CASTELO,Granito Cinza Castelo,Granito Cinza Castelo,100.0,0.9854,Dentro do Domínio,Granito Cinza Castelo,SIM,CORRETO
+IMG_3504.HEIC,Teste app\CINZA CASTELO\IMAGENS\IMG_3504.HEIC,CINZA CASTELO,Granito Cinza Castelo,Granito Cinza Castelo,100.0,0.9772,Dentro do Domínio,Granito Cinza Castelo,SIM,CORRETO
+IMG_3505.HEIC,Teste app\CINZA CASTELO\IMAGENS\IMG_3505.HEIC,CINZA CASTELO,Granito Cinza Castelo,Granito Cinza Castelo,100.0,0.9857,Dentro do Domínio,Granito Cinza Castelo,SIM,CORRETO
+IMG_3506.HEIC,Teste app\CINZA CASTELO\IMAGENS\IMG_3506.HEIC,CINZA CASTELO,Granito Cinza Castelo,Granito Cinza Castelo,100.0,0.9762,Dentro do Domínio,Granito Cinza Castelo,SIM,CORRETO
+IMG_3507.HEIC,Teste app\CINZA CASTELO\IMAGENS\IMG_3507.HEIC,CINZA CASTELO,Granito Cinza Castelo,Granito Cinza Castelo,100.0,0.9765,Dentro do Domínio,Granito Cinza Castelo,SIM,CORRETO
+IMG_3508.HEIC,Teste app\CINZA CASTELO\IMAGENS\IMG_3508.HEIC,CINZA CASTELO,Granito Cinza Castelo,Granito Cinza Castelo,100.0,0.9742,Dentro do Domínio,Granito Cinza Castelo,SIM,CORRETO
+IMG_3509.HEIC,Teste app\CINZA CASTELO\IMAGENS\IMG_3509.HEIC,CINZA CASTELO,Granito Cinza Castelo,Granito Cinza Castelo,100.0,0.9934,Dentro do Domínio,Granito Cinza Castelo,SIM,CORRETO
+IMG_3510.HEIC,Teste app\CINZA CASTELO\IMAGENS\IMG_3510.HEIC,CINZA CASTELO,Granito Cinza Castelo,Granito Cinza Castelo,100.0,0.9869,Dentro do Domínio,Granito Cinza Castelo,SIM,CORRETO
+IMG_3511.HEIC,Teste app\CINZA CASTELO\IMAGENS\IMG_3511.HEIC,CINZA CASTELO,Granito Cinza Castelo,Granito Cinza Castelo,100.0,0.9924,Dentro do Domínio,Granito Cinza Castelo,SIM,CORRETO
+IMG_3512.HEIC,Teste app\CINZA CASTELO\IMAGENS\IMG_3512.HEIC,CINZA CASTELO,Granito Cinza Castelo,Granito Cinza Castelo,100.0,0.9627,Dentro do Domínio,Granito Cinza Castelo,SIM,CORRETO
+IMG_3513.HEIC,Teste app\CINZA CASTELO\IMAGENS\IMG_3513.HEIC,CINZA CASTELO,Granito Cinza Castelo,Granito Cinza Castelo,100.0,0.9884,Dentro do Domínio,Granito Cinza Castelo,SIM,CORRETO
+IMG_3514.HEIC,Teste app\CINZA CASTELO\IMAGENS\IMG_3514.HEIC,CINZA CASTELO,Granito Cinza Castelo,Granito Cinza Castelo,100.0,0.942,Dentro do Domínio,Granito Cinza Castelo,SIM,CORRETO
+IMG_3515.HEIC,Teste app\CINZA CASTELO\IMAGENS\IMG_3515.HEIC,CINZA CASTELO,Granito Cinza Castelo,Granito Cinza Castelo,100.0,0.9905,Dentro do Domínio,Granito Cinza Castelo,SIM,CORRETO
+IMG_3516.HEIC,Teste app\CINZA CASTELO\IMAGENS\IMG_3516.HEIC,CINZA CASTELO,Granito Cinza Castelo,Granito Cinza Castelo,100.0,0.9916,Dentro do Domínio,Granito Cinza Castelo,SIM,CORRETO
+IMG_3517.HEIC,Teste app\CINZA CASTELO\IMAGENS\IMG_3517.HEIC,CINZA CASTELO,Granito Cinza Castelo,Granito Cinza Castelo,100.0,0.9913,Dentro do Domínio,Granito Cinza Castelo,SIM,CORRETO
+IMG_3518.HEIC,Teste app\CINZA CASTELO\IMAGENS\IMG_3518.HEIC,CINZA CASTELO,Granito Cinza Castelo,Granito Cinza Castelo,100.0,0.9576,Dentro do Domínio,Granito Cinza Castelo,SIM,CORRETO
+IMG_3519.HEIC,Teste app\CINZA CASTELO\IMAGENS\IMG_3519.HEIC,CINZA CASTELO,Granito Cinza Castelo,Granito Cinza Castelo,100.0,0.9825,Dentro do Domínio,Granito Cinza Castelo,SIM,CORRETO
+IMG_3520.HEIC,Teste app\CINZA CASTELO\IMAGENS\IMG_3520.HEIC,CINZA CASTELO,Granito Cinza Castelo,Granito Cinza Castelo,100.0,0.9368,Dentro do Domínio,Granito Cinza Castelo,SIM,CORRETO
+IMG_3521.HEIC,Teste app\CINZA CASTELO\IMAGENS\IMG_3521.HEIC,CINZA CASTELO,Granito Cinza Castelo,Granito Cinza Castelo,100.0,0.9583,Dentro do Domínio,Granito Cinza Castelo,SIM,CORRETO
+IMG_3522.HEIC,Teste app\CINZA CASTELO\IMAGENS\IMG_3522.HEIC,CINZA CASTELO,Granito Cinza Castelo,Granito Cinza Castelo,100.0,0.9398,Dentro do Domínio,Granito Cinza Castelo,SIM,CORRETO
+IMG_3523.HEIC,Teste app\CINZA CASTELO\IMAGENS\IMG_3523.HEIC,CINZA CASTELO,Granito Cinza Castelo,Granito Cinza Castelo,100.0,0.9347,Dentro do Domínio,Granito Cinza Castelo,SIM,CORRETO
+IMG_3524.HEIC,Teste app\CINZA CASTELO\IMAGENS\IMG_3524.HEIC,CINZA CASTELO,Granito Cinza Castelo,Granito Cinza Castelo,99.98,0.9027,Dentro do Domínio,Granito Cinza Castelo,SIM,CORRETO
+IMG_3525.HEIC,Teste app\CINZA CASTELO\IMAGENS\IMG_3525.HEIC,CINZA CASTELO,Granito Cinza Castelo,Granito Cinza Castelo,100.0,0.9654,Dentro do Domínio,Granito Cinza Castelo,SIM,CORRETO
+IMG_3526.HEIC,Teste app\CINZA CASTELO\IMAGENS\IMG_3526.HEIC,CINZA CASTELO,Granito Cinza Castelo,Granito Cinza Castelo,100.0,0.979,Dentro do Domínio,Granito Cinza Castelo,SIM,CORRETO
+IMG_3527.HEIC,Teste app\CINZA CASTELO\IMAGENS\IMG_3527.HEIC,CINZA CASTELO,Granito Cinza Castelo,Granito Cinza Castelo,100.0,0.9729,Dentro do Domínio,Granito Cinza Castelo,SIM,CORRETO
+IMG_3528.HEIC,Teste app\CINZA CASTELO\IMAGENS\IMG_3528.HEIC,CINZA CASTELO,Granito Cinza Castelo,Granito Cinza Castelo,100.0,0.9625,Dentro do Domínio,Granito Cinza Castelo,SIM,CORRETO
+IMG_3529.HEIC,Teste app\CINZA CASTELO\IMAGENS\IMG_3529.HEIC,CINZA CASTELO,Granito Cinza Castelo,Granito Cinza Castelo,100.0,0.9815,Dentro do Domínio,Granito Cinza Castelo,SIM,CORRETO
+IMG_3530.HEIC,Teste app\CINZA CASTELO\IMAGENS\IMG_3530.HEIC,CINZA CASTELO,Granito Cinza Castelo,Granito Cinza Castelo,100.0,0.9009,Dentro do Domínio,Granito Cinza Castelo,SIM,CORRETO
+IMG_3531.HEIC,Teste app\CINZA CASTELO\IMAGENS\IMG_3531.HEIC,CINZA CASTELO,Granito Cinza Castelo,Granito Cinza Castelo,100.0,0.9798,Dentro do Domínio,Granito Cinza Castelo,SIM,CORRETO
+IMG_3532.HEIC,Teste app\CINZA CASTELO\IMAGENS\IMG_3532.HEIC,CINZA CASTELO,Granito Cinza Castelo,Granito Cinza Castelo,100.0,0.9552,Dentro do Domínio,Granito Cinza Castelo,SIM,CORRETO
+IMG_3533.HEIC,Teste app\CINZA CASTELO\IMAGENS\IMG_3533.HEIC,CINZA CASTELO,Granito Cinza Castelo,Granito Cinza Castelo,100.0,0.9498,Dentro do Domínio,Granito Cinza Castelo,SIM,CORRETO
+IMG_3534.HEIC,Teste app\CINZA CASTELO\IMAGENS\IMG_3534.HEIC,CINZA CASTELO,Granito Cinza Castelo,Granito Cinza Castelo,99.94,0.8949,Dentro do Domínio,Granito Cinza Castelo,SIM,CORRETO
+IMG_3535.HEIC,Teste app\CINZA CASTELO\IMAGENS\IMG_3535.HEIC,CINZA CASTELO,Granito Cinza Castelo,Granito Cinza Castelo,100.0,0.983,Dentro do Domínio,Granito Cinza Castelo,SIM,CORRETO
+IMG_3458.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3458.HEIC,CRISTAL,Cristal (Não cadastrada),Granito Preto Via Láctea,56.08,0.7447,Fora do Domínio,Fora do domínio,NAO,CORRETO
+IMG_3459.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3459.HEIC,CRISTAL,Cristal (Não cadastrada),Granito Preto Via Láctea,86.22,0.7675,Fora do Domínio,Fora do domínio,NAO,CORRETO
+IMG_3460.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3460.HEIC,CRISTAL,Cristal (Não cadastrada),Mármore Matarazzo,36.13,0.6127,Fora do Domínio,Fora do domínio,NAO,CORRETO
+IMG_3461.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3461.HEIC,CRISTAL,Cristal (Não cadastrada),Mármore Matarazzo,76.81,0.8344,Dentro do Domínio,Mármore Matarazzo,NAO,ERRO
+IMG_3462.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3462.HEIC,CRISTAL,Cristal (Não cadastrada),Quartzito Verde Gaya,26.21,0.6961,Fora do Domínio,Fora do domínio,NAO,CORRETO
+IMG_3463.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3463.HEIC,CRISTAL,Cristal (Não cadastrada),Granito Preto Via Láctea,90.1,0.8188,Dentro do Domínio,Granito Preto Via Láctea,NAO,ERRO
+IMG_3464.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3464.HEIC,CRISTAL,Cristal (Não cadastrada),Quartzito Perla,38.01,0.7399,Fora do Domínio,Fora do domínio,NAO,CORRETO
+IMG_3465.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3465.HEIC,CRISTAL,Cristal (Não cadastrada),Granito Cinza Castelo,39.12,0.6942,Fora do Domínio,Fora do domínio,NAO,CORRETO
+IMG_3466.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3466.HEIC,CRISTAL,Cristal (Não cadastrada),Quartzito Verde Gaya,36.72,0.6595,Fora do Domínio,Fora do domínio,NAO,CORRETO
+IMG_3467.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3467.HEIC,CRISTAL,Cristal (Não cadastrada),Granito Preto Via Láctea,25.88,0.5332,Fora do Domínio,Fora do domínio,NAO,CORRETO
+IMG_3468.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3468.HEIC,CRISTAL,Cristal (Não cadastrada),Granito Preto Via Láctea,62.95,0.6811,Fora do Domínio,Fora do domínio,NAO,CORRETO
+IMG_3469.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3469.HEIC,CRISTAL,Cristal (Não cadastrada),Granito Preto Via Láctea,48.65,0.7362,Fora do Domínio,Fora do domínio,NAO,CORRETO
+IMG_3470.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3470.HEIC,CRISTAL,Cristal (Não cadastrada),Mármore Matarazzo,88.09,0.8972,Dentro do Domínio,Mármore Matarazzo,NAO,ERRO
+IMG_3471.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3471.HEIC,CRISTAL,Cristal (Não cadastrada),Mármore Matarazzo,36.09,0.6027,Fora do Domínio,Fora do domínio,NAO,CORRETO
+IMG_3472.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3472.HEIC,CRISTAL,Cristal (Não cadastrada),Granito Preto Via Láctea,61.27,0.7176,Fora do Domínio,Fora do domínio,NAO,CORRETO
+IMG_3473.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3473.HEIC,CRISTAL,Cristal (Não cadastrada),Granito Preto Via Láctea,61.45,0.7143,Fora do Domínio,Fora do domínio,NAO,CORRETO
+IMG_3474.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3474.HEIC,CRISTAL,Cristal (Não cadastrada),Quartzito Perla,96.6,0.8522,Dentro do Domínio,Quartzito Perla,NAO,ERRO
+IMG_3475.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3475.HEIC,CRISTAL,Cristal (Não cadastrada),Quartzito Perla,97.66,0.8246,Dentro do Domínio,Quartzito Perla,NAO,ERRO
+IMG_3476.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3476.HEIC,CRISTAL,Cristal (Não cadastrada),Quartzito Perla,99.95,0.9416,Dentro do Domínio,Quartzito Perla,NAO,ERRO
+IMG_3477.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3477.HEIC,CRISTAL,Cristal (Não cadastrada),Quartzito Perla,100.0,0.954,Dentro do Domínio,Quartzito Perla,NAO,ERRO
+IMG_3478.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3478.HEIC,CRISTAL,Cristal (Não cadastrada),Granito Cinza Castelo,94.76,0.7855,Dentro do Domínio,Granito Cinza Castelo,NAO,ERRO
+IMG_3479.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3479.HEIC,CRISTAL,Cristal (Não cadastrada),Quartzito Perla,99.98,0.9337,Dentro do Domínio,Quartzito Perla,NAO,ERRO
+IMG_3480.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3480.HEIC,CRISTAL,Cristal (Não cadastrada),Quartzito Perla,100.0,0.958,Dentro do Domínio,Quartzito Perla,NAO,ERRO
+IMG_3481.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3481.HEIC,CRISTAL,Cristal (Não cadastrada),Quartzito Perla,98.27,0.9287,Dentro do Domínio,Quartzito Perla,NAO,ERRO
+IMG_3482.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3482.HEIC,CRISTAL,Cristal (Não cadastrada),Quartzito Wakanda,29.64,0.7666,Fora do Domínio,Fora do domínio,NAO,CORRETO
+IMG_3483.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3483.HEIC,CRISTAL,Cristal (Não cadastrada),Granito Branco Itaúnas,51.72,0.7431,Fora do Domínio,Fora do domínio,NAO,CORRETO
+IMG_3484.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3484.HEIC,CRISTAL,Cristal (Não cadastrada),Quartzito Perla,99.54,0.8758,Dentro do Domínio,Quartzito Perla,NAO,ERRO
+IMG_3485.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3485.HEIC,CRISTAL,Cristal (Não cadastrada),Quartzito Perla,79.76,0.8116,Dentro do Domínio,Quartzito Perla,NAO,ERRO
+IMG_3486.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3486.HEIC,CRISTAL,Cristal (Não cadastrada),Quartzito Perla,99.96,0.9132,Dentro do Domínio,Quartzito Perla,NAO,ERRO
+IMG_3487.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3487.HEIC,CRISTAL,Cristal (Não cadastrada),Quartzito Perla,89.65,0.8063,Dentro do Domínio,Quartzito Perla,NAO,ERRO
+IMG_3488.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3488.HEIC,CRISTAL,Cristal (Não cadastrada),Mármore Matarazzo,81.0,0.878,Dentro do Domínio,Mármore Matarazzo,NAO,ERRO
+IMG_3489.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3489.HEIC,CRISTAL,Cristal (Não cadastrada),Quartzito Perla,100.0,0.9445,Dentro do Domínio,Quartzito Perla,NAO,ERRO
+IMG_3490.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3490.HEIC,CRISTAL,Cristal (Não cadastrada),Quartzito Perla,99.49,0.884,Dentro do Domínio,Quartzito Perla,NAO,ERRO
+IMG_3491.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3491.HEIC,CRISTAL,Cristal (Não cadastrada),Quartzito Perla,100.0,0.966,Dentro do Domínio,Quartzito Perla,NAO,ERRO
+IMG_3492.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3492.HEIC,CRISTAL,Cristal (Não cadastrada),Quartzito Perla,87.28,0.7544,Fora do Domínio,Fora do domínio,NAO,CORRETO
+IMG_3493.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3493.HEIC,CRISTAL,Cristal (Não cadastrada),Quartzito Perla,93.32,0.7465,Fora do Domínio,Fora do domínio,NAO,CORRETO
+IMG_3494.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3494.HEIC,CRISTAL,Cristal (Não cadastrada),Quartzito Perla,99.64,0.9098,Dentro do Domínio,Quartzito Perla,NAO,ERRO
+IMG_3495.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3495.HEIC,CRISTAL,Cristal (Não cadastrada),Quartzito Perla,99.42,0.8654,Dentro do Domínio,Quartzito Perla,NAO,ERRO
+IMG_3496.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3496.HEIC,CRISTAL,Cristal (Não cadastrada),Quartzito Perla,97.69,0.8034,Dentro do Domínio,Quartzito Perla,NAO,ERRO
+IMG_3497.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3497.HEIC,CRISTAL,Cristal (Não cadastrada),Quartzito Perla,95.32,0.7921,Dentro do Domínio,Quartzito Perla,NAO,ERRO
+IMG_3498.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3498.HEIC,CRISTAL,Cristal (Não cadastrada),Quartzito Perla,100.0,0.9696,Dentro do Domínio,Quartzito Perla,NAO,ERRO
+IMG_3499.HEIC,Teste app\CRISTAL\IMAGENS PARA TESTE\IMG_3499.HEIC,CRISTAL,Cristal (Não cadastrada),Quartzito Perla,96.21,0.8348,Dentro do Domínio,Quartzito Perla,NAO,ERRO
+IMG_0421.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0421.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9957,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0422.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0422.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9684,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0423.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0423.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9897,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0424.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0424.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9941,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0425.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0425.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9705,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0426.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0426.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9877,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0427.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0427.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9943,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0428.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0428.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9802,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0429.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0429.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9877,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0430.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0430.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9907,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0431.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0431.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9928,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0432.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0432.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9881,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0433.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0433.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9791,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0434.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0434.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9802,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0435.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0435.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9795,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0436.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0436.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9836,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0437.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0437.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9771,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0438.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0438.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9823,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0439.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0439.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9554,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0440.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0440.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9798,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0441.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0441.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9901,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0442.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0442.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9799,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0443.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0443.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,99.99,0.9244,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0444.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0444.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,99.82,0.8986,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0445.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0445.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9933,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0503.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0503.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9794,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0504.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0504.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9762,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0505.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0505.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.956,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0506.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0506.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9434,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0507.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0507.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9931,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0508.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0508.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9909,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0509.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0509.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9836,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0510.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0510.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9864,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0511.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0511.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9934,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0512.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0512.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9971,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0513.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0513.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9925,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0514.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0514.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9908,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0515.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0515.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.996,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0516.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0516.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9766,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0517.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0517.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9964,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0518.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0518.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9934,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0519.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0519.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9944,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0520(1).HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0520(1).HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9961,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0520.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0520.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9961,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0521(1).HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0521(1).HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9958,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0521.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0521.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9958,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0522.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0522.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9943,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0523.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0523.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9888,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0524.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0524.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9899,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0525.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0525.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9921,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0526.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0526.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9879,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0527.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0527.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9812,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0528.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0528.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9947,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0529.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0529.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9805,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0530.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0530.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9727,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_0531.HEIC,Teste app\GRANITO PRETO VIA LÁCTEA_\IMG_0531.HEIC,GRANITO PRETO VIA LÁCTEA_,Granito Preto Via Láctea,Granito Preto Via Láctea,100.0,0.9887,Dentro do Domínio,Granito Preto Via Láctea,SIM,CORRETO
+IMG_3863.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3863.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,99.4,0.8871,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3864.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3864.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,96.68,0.8158,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3865.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3865.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,99.38,0.9069,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3866.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3866.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,99.64,0.9273,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3867.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3867.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,99.16,0.8401,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3868.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3868.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,99.66,0.9025,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3869.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3869.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,99.92,0.919,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3870.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3870.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,99.81,0.8989,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3871.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3871.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,99.73,0.8745,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3872.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3872.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,99.94,0.9531,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3873.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3873.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,99.79,0.9358,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3874.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3874.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,92.39,0.7872,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3875.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3875.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Cinza Castelo,98.04,0.8768,Dentro do Domínio,Granito Cinza Castelo,NAO,ERRO
+IMG_3876.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3876.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Cinza Castelo,96.17,0.8344,Dentro do Domínio,Granito Cinza Castelo,NAO,ERRO
+IMG_3877.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3877.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Cinza Castelo,96.96,0.8467,Dentro do Domínio,Granito Cinza Castelo,NAO,ERRO
+IMG_3878.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3878.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,92.82,0.8724,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3879.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3879.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,99.41,0.8584,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3880.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3880.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,84.86,0.7297,Fora do Domínio,Fora do domínio,SIM,REJEITADA_OOD
+IMG_3881.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3881.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Cinza Castelo,75.06,0.7678,Fora do Domínio,Fora do domínio,NAO,REJEITADA_OOD
+IMG_3882.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3882.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,99.88,0.9361,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3883.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3883.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,99.93,0.9529,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3884.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3884.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,99.56,0.9046,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3885(1).HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3885(1).HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,98.2,0.9167,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3885.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3885.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,98.2,0.9167,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3886.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3886.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,100.0,0.9554,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3887.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3887.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,99.01,0.9134,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3888.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3888.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,99.84,0.9557,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3889.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3889.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,100.0,0.9728,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3893.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3893.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,99.91,0.9283,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3894(1).HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3894(1).HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,99.92,0.9502,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3894.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3894.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,99.92,0.9502,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3900.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3900.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,99.44,0.9193,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3901.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3901.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,99.96,0.9528,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3903.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3903.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,64.59,0.7971,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3904.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3904.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,58.14,0.7334,Fora do Domínio,Fora do domínio,SIM,REJEITADA_OOD
+IMG_3905.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3905.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Cinza Castelo,73.52,0.7635,Fora do Domínio,Fora do domínio,NAO,REJEITADA_OOD
+IMG_3906.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3906.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,89.23,0.8197,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3907.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3907.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,98.89,0.9346,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3908.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3908.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Cinza Castelo,99.03,0.879,Dentro do Domínio,Granito Cinza Castelo,NAO,ERRO
+IMG_3909.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3909.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Cinza Castelo,82.82,0.7442,Fora do Domínio,Fora do domínio,NAO,REJEITADA_OOD
+IMG_3910.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3910.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,62.3,0.7636,Fora do Domínio,Fora do domínio,SIM,REJEITADA_OOD
+IMG_3911.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3911.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,97.59,0.8898,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3912.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3912.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Cinza Castelo,55.15,0.7528,Fora do Domínio,Fora do domínio,NAO,REJEITADA_OOD
+IMG_3913.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3913.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,88.0,0.8342,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3914.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3914.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,96.42,0.8556,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3915.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3915.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,66.86,0.8531,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3916.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3916.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,98.72,0.9272,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3917.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3917.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,97.34,0.9205,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3918.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3918.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,95.34,0.8799,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3919.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3919.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Branco Itaúnas,96.52,0.9089,Dentro do Domínio,Granito Branco Itaúnas,SIM,CORRETO
+IMG_3920.HEIC,Teste app\ITAUNAS\IMAGENS PARA TESTE\IMG_3920.HEIC,ITAUNAS,Granito Branco Itaúnas,Granito Cinza Castelo,73.8,0.763,Fora do Domínio,Fora do domínio,NAO,REJEITADA_OOD
+IMG_3547.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3547.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,100.0,0.9676,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3548.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3548.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,100.0,0.9877,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3549.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3549.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,100.0,0.9745,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3550.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3550.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,100.0,0.9846,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3551.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3551.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,100.0,0.9697,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3552.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3552.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,100.0,0.9805,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3553.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3553.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,100.0,0.9701,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3554.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3554.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,100.0,0.975,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3555.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3555.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,99.99,0.9594,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3556.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3556.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,100.0,0.9884,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3557.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3557.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,100.0,0.9794,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3558.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3558.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,100.0,0.9766,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3559.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3559.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,100.0,0.9727,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3560.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3560.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,100.0,0.9542,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3561.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3561.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,100.0,0.983,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3562.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3562.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,100.0,0.9816,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3563.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3563.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,100.0,0.9727,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3564.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3564.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,99.7,0.8674,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3565.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3565.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,100.0,0.9461,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3566.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3566.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,100.0,0.973,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3567.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3567.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,99.98,0.906,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3568.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3568.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,100.0,0.9769,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3569.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3569.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,100.0,0.9743,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3570.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3570.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,99.94,0.9507,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3571.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3571.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,100.0,0.9703,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3572.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3572.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,57.56,0.9155,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3573.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3573.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Arabescato Super White,81.71,0.9084,Dentro do Domínio,Mármore Arabescato Super White,NAO,ERRO
+IMG_3574.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3574.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,100.0,0.9757,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3575.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3575.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,100.0,0.9928,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3576.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3576.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,99.94,0.9551,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3577.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3577.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,100.0,0.9733,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3578.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3578.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,99.96,0.9563,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3579.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3579.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,100.0,0.9776,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3580.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3580.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,99.89,0.9852,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3581.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3581.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Arabescato Super White,71.07,0.8537,Dentro do Domínio,Mármore Arabescato Super White,NAO,ERRO
+IMG_3582.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3582.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,100.0,0.9736,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3583.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3583.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,98.65,0.9488,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3584.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3584.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,100.0,0.9739,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3585.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3585.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,100.0,0.9727,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3586.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3586.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,97.47,0.9243,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3587.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3587.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,100.0,0.9738,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3588.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3588.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,96.3,0.9354,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3589.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3589.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,99.99,0.9859,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3590.HEIC,Teste app\MATARAZZO\IMAGENS TESTE\IMG_3590.HEIC,MATARAZZO,Mármore Matarazzo,Mármore Matarazzo,99.99,0.9783,Dentro do Domínio,Mármore Matarazzo,SIM,CORRETO
+IMG_3923.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3923.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9955,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3924.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3924.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9873,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3925.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3925.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9917,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3926.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3926.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9947,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3927.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3927.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9873,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3928.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3928.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9892,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3929.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3929.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9967,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3930.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3930.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9927,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3931.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3931.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9907,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3932.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3932.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9971,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3933.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3933.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9962,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3934.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3934.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9917,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3935.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3935.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9916,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3936.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3936.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9856,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3937.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3937.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9866,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3938.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3938.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9904,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3939.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3939.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9946,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3940.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3940.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9953,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3941.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3941.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9777,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3942.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3942.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9948,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3943.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3943.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9951,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3944.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3944.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9948,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3945.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3945.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9959,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3946.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3946.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9952,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3947.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3947.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9937,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3948.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3948.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9893,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3949.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3949.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9939,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3950.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3950.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9978,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3951.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3951.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9957,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3952.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3952.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9971,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3953.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3953.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.975,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3954.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3954.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9946,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3955.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3955.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9943,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3956.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3956.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9971,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3957.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3957.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9969,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3958.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3958.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9956,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3959.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3959.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9894,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3960.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3960.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9957,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3961.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3961.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.993,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3962.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3962.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9903,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3963.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3963.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9846,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3964.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3964.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9908,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3965.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3965.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9909,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3966.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3966.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9889,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3967.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3967.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9953,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3968.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3968.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9849,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3969.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3969.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9969,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3970.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3970.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9809,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3971.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3971.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9933,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3972.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3972.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9939,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3973.HEIC,Teste app\MÁRMORE ARABESCATO\IMAGENS TESTE\IMG_3973.HEIC,MÁRMORE ARABESCATO,Mármore Arabescato Super White,Mármore Arabescato Super White,100.0,0.9958,Dentro do Domínio,Mármore Arabescato Super White,SIM,CORRETO
+IMG_3591.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3591.HEIC,PERLA,Quartzito Perla,Quartzito Perla,99.99,0.958,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3593.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3593.HEIC,PERLA,Quartzito Perla,Quartzito Perla,99.8,0.8695,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3595.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3595.HEIC,PERLA,Quartzito Perla,Quartzito Verde Gaya,98.37,0.7695,Fora do Domínio,Fora do domínio,NAO,REJEITADA_OOD
+IMG_3596.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3596.HEIC,PERLA,Quartzito Perla,Quartzito Perla,60.91,0.7556,Fora do Domínio,Fora do domínio,SIM,REJEITADA_OOD
+IMG_3598.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3598.HEIC,PERLA,Quartzito Perla,Quartzito Verde Gaya,62.31,0.6841,Fora do Domínio,Fora do domínio,NAO,REJEITADA_OOD
+IMG_3599.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3599.HEIC,PERLA,Quartzito Perla,Quartzito Perla,99.1,0.8759,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3600.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3600.HEIC,PERLA,Quartzito Perla,Quartzito Perla,100.0,0.9529,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3601.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3601.HEIC,PERLA,Quartzito Perla,Quartzito Perla,99.57,0.8604,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3602.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3602.HEIC,PERLA,Quartzito Perla,Quartzito Perla,98.51,0.8245,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3603.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3603.HEIC,PERLA,Quartzito Perla,Quartzito Perla,100.0,0.9609,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3604.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3604.HEIC,PERLA,Quartzito Perla,Quartzito Perla,99.75,0.879,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3605.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3605.HEIC,PERLA,Quartzito Perla,Quartzito Verde Gaya,91.66,0.7281,Fora do Domínio,Fora do domínio,NAO,REJEITADA_OOD
+IMG_3606.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3606.HEIC,PERLA,Quartzito Perla,Quartzito Verde Gaya,85.85,0.654,Fora do Domínio,Fora do domínio,NAO,REJEITADA_OOD
+IMG_3607.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3607.HEIC,PERLA,Quartzito Perla,Quartzito Perla,95.7,0.7985,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3608.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3608.HEIC,PERLA,Quartzito Perla,Quartzito Perla,93.34,0.8099,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3609.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3609.HEIC,PERLA,Quartzito Perla,Quartzito Perla,100.0,0.9789,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3610.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3610.HEIC,PERLA,Quartzito Perla,Quartzito Perla,100.0,0.9842,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3611.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3611.HEIC,PERLA,Quartzito Perla,Quartzito Perla,100.0,0.9773,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3612.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3612.HEIC,PERLA,Quartzito Perla,Quartzito Perla,100.0,0.9737,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3613.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3613.HEIC,PERLA,Quartzito Perla,Quartzito Perla,100.0,0.9836,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3614.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3614.HEIC,PERLA,Quartzito Perla,Quartzito Perla,100.0,0.9853,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3615.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3615.HEIC,PERLA,Quartzito Perla,Quartzito Perla,100.0,0.9911,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3616.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3616.HEIC,PERLA,Quartzito Perla,Quartzito Perla,100.0,0.9784,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3617.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3617.HEIC,PERLA,Quartzito Perla,Quartzito Perla,100.0,0.9827,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3618.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3618.HEIC,PERLA,Quartzito Perla,Quartzito Perla,100.0,0.9855,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3619.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3619.HEIC,PERLA,Quartzito Perla,Quartzito Perla,100.0,0.9779,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3620.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3620.HEIC,PERLA,Quartzito Perla,Quartzito Perla,100.0,0.9574,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3621.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3621.HEIC,PERLA,Quartzito Perla,Quartzito Perla,100.0,0.9297,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3622.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3622.HEIC,PERLA,Quartzito Perla,Quartzito Perla,100.0,0.9647,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3623.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3623.HEIC,PERLA,Quartzito Perla,Quartzito Perla,99.95,0.8812,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3624.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3624.HEIC,PERLA,Quartzito Perla,Quartzito Perla,100.0,0.989,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3625.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3625.HEIC,PERLA,Quartzito Perla,Quartzito Perla,100.0,0.9808,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3626.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3626.HEIC,PERLA,Quartzito Perla,Quartzito Perla,100.0,0.9822,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3627.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3627.HEIC,PERLA,Quartzito Perla,Quartzito Perla,100.0,0.9711,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3628.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3628.HEIC,PERLA,Quartzito Perla,Quartzito Perla,100.0,0.9906,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3629.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3629.HEIC,PERLA,Quartzito Perla,Quartzito Perla,100.0,0.9514,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3630.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3630.HEIC,PERLA,Quartzito Perla,Quartzito Perla,99.99,0.9348,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3631.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3631.HEIC,PERLA,Quartzito Perla,Quartzito Perla,99.98,0.9314,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3632.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3632.HEIC,PERLA,Quartzito Perla,Quartzito Perla,100.0,0.9617,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3633.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3633.HEIC,PERLA,Quartzito Perla,Quartzito Perla,100.0,0.9625,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3634.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3634.HEIC,PERLA,Quartzito Perla,Quartzito Perla,99.99,0.96,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3635.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3635.HEIC,PERLA,Quartzito Perla,Quartzito Perla,100.0,0.9824,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3636.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3636.HEIC,PERLA,Quartzito Perla,Quartzito Perla,99.82,0.9216,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3637.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3637.HEIC,PERLA,Quartzito Perla,Quartzito Perla,95.74,0.7962,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3638.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3638.HEIC,PERLA,Quartzito Perla,Quartzito Perla,99.84,0.9025,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3639.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3639.HEIC,PERLA,Quartzito Perla,Quartzito Perla,100.0,0.9557,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3640.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3640.HEIC,PERLA,Quartzito Perla,Quartzito Perla,100.0,0.9641,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3641.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3641.HEIC,PERLA,Quartzito Perla,Quartzito Perla,99.94,0.9005,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3642.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3642.HEIC,PERLA,Quartzito Perla,Quartzito Perla,100.0,0.9737,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3643.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3643.HEIC,PERLA,Quartzito Perla,Quartzito Perla,100.0,0.9712,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3644.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3644.HEIC,PERLA,Quartzito Perla,Quartzito Perla,100.0,0.9523,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3645.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3645.HEIC,PERLA,Quartzito Perla,Quartzito Perla,96.72,0.8349,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3646.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3646.HEIC,PERLA,Quartzito Perla,Quartzito Perla,99.97,0.9468,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3647.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3647.HEIC,PERLA,Quartzito Perla,Quartzito Perla,100.0,0.9638,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3648.HEIC,Teste app\PERLA\IMAGENS TESTE\IMG_3648.HEIC,PERLA,Quartzito Perla,Quartzito Perla,99.35,0.8875,Dentro do Domínio,Quartzito Perla,SIM,CORRETO
+IMG_3833.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_3833.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Quartzito Wakanda,56.95,0.9679,Dentro do Domínio,Quartzito Wakanda,SIM,CORRETO
+IMG_3834.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_3834.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Granito Cinza Castelo,60.01,0.9722,Dentro do Domínio,Granito Cinza Castelo,NAO,ERRO
+IMG_3835.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_3835.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Quartzito Wakanda,100.0,0.9628,Dentro do Domínio,Quartzito Wakanda,SIM,CORRETO
+IMG_3836.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_3836.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Quartzito Wakanda,100.0,0.9581,Dentro do Domínio,Quartzito Wakanda,SIM,CORRETO
+IMG_3837.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_3837.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Quartzito Wakanda,100.0,0.9401,Dentro do Domínio,Quartzito Wakanda,SIM,CORRETO
+IMG_3838.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_3838.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Granito Cinza Castelo,100.0,0.9375,Dentro do Domínio,Granito Cinza Castelo,NAO,ERRO
+IMG_3839.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_3839.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Quartzito Wakanda,99.93,0.9781,Dentro do Domínio,Quartzito Wakanda,SIM,CORRETO
+IMG_3840.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_3840.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Granito Cinza Castelo,100.0,0.9022,Dentro do Domínio,Granito Cinza Castelo,NAO,ERRO
+IMG_3841.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_3841.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Quartzito Wakanda,99.97,0.9074,Dentro do Domínio,Quartzito Wakanda,SIM,CORRETO
+IMG_3842.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_3842.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Granito Cinza Castelo,56.34,0.93,Dentro do Domínio,Granito Cinza Castelo,NAO,ERRO
+IMG_3843.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_3843.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Granito Cinza Castelo,100.0,0.8486,Dentro do Domínio,Granito Cinza Castelo,NAO,ERRO
+IMG_3844.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_3844.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Granito Cinza Castelo,98.97,0.9391,Dentro do Domínio,Granito Cinza Castelo,NAO,ERRO
+IMG_3845.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_3845.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Granito Cinza Castelo,58.64,0.8246,Dentro do Domínio,Granito Cinza Castelo,NAO,ERRO
+IMG_3846.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_3846.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Granito Cinza Castelo,100.0,0.8394,Dentro do Domínio,Granito Cinza Castelo,NAO,ERRO
+IMG_3847.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_3847.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Quartzito Wakanda,99.23,0.9137,Dentro do Domínio,Quartzito Wakanda,SIM,CORRETO
+IMG_3848.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_3848.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Quartzito Wakanda,98.54,0.9465,Dentro do Domínio,Quartzito Wakanda,SIM,CORRETO
+IMG_3849.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_3849.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Quartzito Wakanda,100.0,0.9138,Dentro do Domínio,Quartzito Wakanda,SIM,CORRETO
+IMG_3850.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_3850.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Quartzito Wakanda,96.02,0.955,Dentro do Domínio,Quartzito Wakanda,SIM,CORRETO
+IMG_3851.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_3851.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Granito Cinza Castelo,85.34,0.9571,Dentro do Domínio,Granito Cinza Castelo,NAO,ERRO
+IMG_3852.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_3852.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Quartzito Wakanda,99.6,0.9691,Dentro do Domínio,Quartzito Wakanda,SIM,CORRETO
+IMG_3853.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_3853.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Granito Cinza Castelo,100.0,0.9035,Dentro do Domínio,Granito Cinza Castelo,NAO,ERRO
+IMG_3854.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_3854.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Quartzito Wakanda,100.0,0.9839,Dentro do Domínio,Quartzito Wakanda,SIM,CORRETO
+IMG_3855.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_3855.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Quartzito Wakanda,100.0,0.9623,Dentro do Domínio,Quartzito Wakanda,SIM,CORRETO
+IMG_3856.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_3856.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Quartzito Wakanda,100.0,0.9439,Dentro do Domínio,Quartzito Wakanda,SIM,CORRETO
+IMG_3857.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_3857.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Quartzito Wakanda,99.99,0.9289,Dentro do Domínio,Quartzito Wakanda,SIM,CORRETO
+IMG_3858.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_3858.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Quartzito Wakanda,100.0,0.987,Dentro do Domínio,Quartzito Wakanda,SIM,CORRETO
+IMG_3859.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_3859.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Quartzito Wakanda,100.0,0.9333,Dentro do Domínio,Quartzito Wakanda,SIM,CORRETO
+IMG_3860.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_3860.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Quartzito Wakanda,100.0,0.975,Dentro do Domínio,Quartzito Wakanda,SIM,CORRETO
+IMG_4002.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_4002.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Quartzito Wakanda,95.51,0.8626,Dentro do Domínio,Quartzito Wakanda,SIM,CORRETO
+IMG_4003.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_4003.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Granito Preto Via Láctea,78.2,0.8021,Dentro do Domínio,Granito Preto Via Láctea,NAO,ERRO
+IMG_4004.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_4004.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Quartzito Wakanda,99.83,0.8817,Dentro do Domínio,Quartzito Wakanda,SIM,CORRETO
+IMG_4005.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_4005.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Quartzito Wakanda,100.0,0.9157,Dentro do Domínio,Quartzito Wakanda,SIM,CORRETO
+IMG_4006.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_4006.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Granito Preto Via Láctea,59.61,0.8564,Dentro do Domínio,Granito Preto Via Láctea,NAO,ERRO
+IMG_4007.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_4007.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Quartzito Wakanda,91.01,0.9421,Dentro do Domínio,Quartzito Wakanda,SIM,CORRETO
+IMG_4008.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_4008.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Quartzito Wakanda,99.84,0.8628,Dentro do Domínio,Quartzito Wakanda,SIM,CORRETO
+IMG_4009.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_4009.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Quartzito Wakanda,100.0,0.8957,Dentro do Domínio,Quartzito Wakanda,SIM,CORRETO
+IMG_4010.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_4010.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Quartzito Wakanda,100.0,0.9537,Dentro do Domínio,Quartzito Wakanda,SIM,CORRETO
+IMG_4011.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_4011.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Granito Preto Via Láctea,81.11,0.7921,Dentro do Domínio,Granito Preto Via Láctea,NAO,ERRO
+IMG_4012.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_4012.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Quartzito Wakanda,99.94,0.9067,Dentro do Domínio,Quartzito Wakanda,SIM,CORRETO
+IMG_4013.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_4013.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Quartzito Wakanda,100.0,0.9335,Dentro do Domínio,Quartzito Wakanda,SIM,CORRETO
+IMG_4014.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_4014.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Quartzito Wakanda,99.93,0.899,Dentro do Domínio,Quartzito Wakanda,SIM,CORRETO
+IMG_4015.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_4015.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Quartzito Wakanda,97.75,0.8965,Dentro do Domínio,Quartzito Wakanda,SIM,CORRETO
+IMG_4016.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_4016.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Quartzito Wakanda,99.95,0.9302,Dentro do Domínio,Quartzito Wakanda,SIM,CORRETO
+IMG_4017.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_4017.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Quartzito Wakanda,99.02,0.8808,Dentro do Domínio,Quartzito Wakanda,SIM,CORRETO
+IMG_4018.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_4018.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Quartzito Wakanda,94.1,0.8107,Dentro do Domínio,Quartzito Wakanda,SIM,CORRETO
+IMG_4019.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_4019.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Quartzito Wakanda,97.63,0.8339,Dentro do Domínio,Quartzito Wakanda,SIM,CORRETO
+IMG_4020.HEIC,Teste app\QUARTZITO CINZA WAKANDA\IMAGENS TESTE\IMG_4020.HEIC,QUARTZITO CINZA WAKANDA,Quartzito Wakanda,Granito Preto Via Láctea,79.51,0.7883,Dentro do Domínio,Granito Preto Via Láctea,NAO,ERRO
+IMG_3396.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3396.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9647,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3397.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3397.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9709,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3398.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3398.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9778,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3399.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3399.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9637,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3400.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3400.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.989,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3401.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3401.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9484,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3402.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3402.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9516,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3403.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3403.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9098,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3404.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3404.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9637,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3405.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3405.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,99.21,0.876,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3406.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3406.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9563,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3408.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3408.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9939,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3409.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3409.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9791,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3410.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3410.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9912,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3411.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3411.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9893,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3412.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3412.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9787,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3413.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3413.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9714,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3414.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3414.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9872,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3415.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3415.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9764,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3416.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3416.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9833,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3417.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3417.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9694,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3418.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3418.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9762,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3419.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3419.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9881,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3420.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3420.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.984,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3421.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3421.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9834,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3422.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3422.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9749,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3423.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3423.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9803,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3424.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3424.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9834,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3425.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3425.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9858,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3426.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3426.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9828,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3427.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3427.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.994,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3428.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3428.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9748,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3429.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3429.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9878,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3430.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3430.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9835,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3431.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3431.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9802,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3432.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3432.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9858,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3433.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3433.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9829,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3434.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3434.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9817,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3435.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3435.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9694,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3436.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3436.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9798,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3437.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3437.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9746,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3438.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3438.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9701,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3439.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3439.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9814,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3440.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3440.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9795,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3441.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3441.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9796,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3442.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3442.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9843,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3443.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3443.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9738,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3444.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3444.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9828,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3445.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3445.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.988,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3446.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3446.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9822,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3447.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3447.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9869,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3448.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3448.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9833,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3449.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3449.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9588,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3450.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3450.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9805,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3451.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3451.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9737,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3452.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3452.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9686,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3453.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3453.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9852,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3454.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3454.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9739,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3455.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3455.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9857,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3456.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3456.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.9731,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
+IMG_3457.HEIC,Teste app\VERDE GAYA\IMAGENS TESTE\IMG_3457.HEIC,VERDE GAYA,Quartzito Verde Gaya,Quartzito Verde Gaya,100.0,0.976,Dentro do Domínio,Quartzito Verde Gaya,SIM,CORRETO
